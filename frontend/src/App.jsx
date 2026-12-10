@@ -65,6 +65,9 @@ export default function App() {
 
   const masthead = (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <header className="site-masthead">
         <a className="site-wordmark" href="/">
           PaperPulse
@@ -117,19 +120,21 @@ export default function App() {
       <ReaderContext.Provider value={reader}>
         <main className={`paper-browser${isAnalysisPage ? " analysis-document" : ""}`} id="top">
           {masthead}
-          {isAnalysisPage ? (
-            <AnalysisPage />
-          ) : isRankingsPage ? (
-            <RankingsPage />
-          ) : isSavedPage ? (
-            <SavedPapersPage key={currentUser?.id ?? "guest"} />
-          ) : isTopicsPage ? (
-            <MyTopicsPage key={currentUser?.id ?? "guest"} />
-          ) : isSettingsPage ? (
-            <SettingsPage />
-          ) : (
-            <PaperIndex />
-          )}
+          <div id="main-content" tabIndex={-1}>
+            {isAnalysisPage ? (
+              <AnalysisPage />
+            ) : isRankingsPage ? (
+              <RankingsPage />
+            ) : isSavedPage ? (
+              <SavedPapersPage key={currentUser?.id ?? "guest"} />
+            ) : isTopicsPage ? (
+              <MyTopicsPage key={currentUser?.id ?? "guest"} />
+            ) : isSettingsPage ? (
+              <SettingsPage />
+            ) : (
+              <PaperIndex />
+            )}
+          </div>
           <footer className="site-footer">
             <span>PaperPulse · 2026</span>
             <a href="#top">Back to top</a>
@@ -144,35 +149,37 @@ export default function App() {
     <ReaderContext.Provider value={reader}>
       <main className="paper-browser report-document" id="top" ref={reportDocument}>
         {masthead}
-        <ReportPage number={1}>
-          <header className="report-title">
-            <h1>PaperPulse</h1>
-            <p className="report-subtitle">A Research Index for U.S. and Canadian Universities</p>
-            <p className="report-edition">2026 Edition</p>
-          </header>
+        <div id="main-content" tabIndex={-1}>
+          <ReportPage number={1}>
+            <header className="report-title">
+              <h1>PaperPulse</h1>
+              <p className="report-subtitle">A Research Index for U.S. and Canadian Universities</p>
+              <p className="report-edition">2026 Edition</p>
+            </header>
 
-          <p className="report-abstract" id="abstract">
-            <span>Abstract.</span> PaperPulse uses OpenAlex records to explore 2026 research from
-            U.S. and Canadian universities by institution, topic, publication date, and citations.
-          </p>
-
-          <section className="report-section" aria-labelledby="introduction-heading">
-            <h2 id="introduction-heading">1. Introduction and goal</h2>
-            <p>
-              Our goal is to make university research easier to discover and compare. Browse the{" "}
-              <a href="/papers">paper index</a> by title, author, topic, university, or month, and
-              select a title for details. Explore publication patterns in{" "}
-              <a href="/analysis">Analysis</a> and compare papers, universities, authors, and topics
-              in <a href="/rankings">Rankings</a>, using OpenAlex records{" "}
-              <a className="report-citation" href="#ref-openalex">
-                [1]
-              </a>
-              .
+            <p className="report-abstract" id="abstract">
+              <span>Abstract.</span> PaperPulse uses OpenAlex records to explore 2026 research from
+              U.S. and Canadian universities by institution, topic, publication date, and citations.
             </p>
-          </section>
 
-          <DatasetAnalysis />
-        </ReportPage>
+            <section className="report-section" aria-labelledby="introduction-heading">
+              <h2 id="introduction-heading">1. Introduction and goal</h2>
+              <p>
+                Our goal is to make university research easier to discover and compare. Browse the{" "}
+                <a href="/papers">paper index</a> by title, author, topic, university, or month, and
+                select a title for details. Explore publication patterns in{" "}
+                <a href="/analysis">Analysis</a> and compare papers, universities, authors, and
+                topics in <a href="/rankings">Rankings</a>, using OpenAlex records{" "}
+                <a className="report-citation" href="#ref-openalex">
+                  [1]
+                </a>
+                .
+              </p>
+            </section>
+
+            <DatasetAnalysis />
+          </ReportPage>
+        </div>
       </main>
       <ProjectFooter />
     </ReaderContext.Provider>

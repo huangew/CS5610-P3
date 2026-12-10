@@ -58,6 +58,21 @@ body {
   text-underline-offset: 0.2em;
 }
 
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--accent);
+  background: var(--paper);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .site-masthead,
 .site-footer {
   display: flex;
@@ -410,7 +425,8 @@ body {
   background: #f0ece5;
 }
 
-.paper-browser :focus-visible {
+.paper-browser :focus-visible,
+.paper-browser input[type="month"]:focus-within {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
