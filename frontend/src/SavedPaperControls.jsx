@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 import { useReader } from "./ReaderContext.js";
 import SavedPaperEditor from "./SavedPaperEditor.jsx";
+import SavedNotePreview from "./SavedNotePreview.jsx";
 import { savedPaperPath, savedPaperRequest } from "./savedPaperRequest.js";
 import "./SavedPaperControls.css";
 
@@ -75,13 +76,15 @@ export default function SavedPaperControls({ openAlexId, onSavedChange }) {
       ) : current.savedPaper ? (
         <>
           <p>
-            <em>Saved.</em> Keep private notes and track your reading below.{" "}
+            <em>Paper saved.</em> Keep private notes and track your reading below.{" "}
             <a href="/saved-papers">View saved papers</a>.
           </p>
+          <SavedNotePreview notes={current.savedPaper.notes} />
           <SavedPaperEditor
             key={`${user.id}:${current.savedPaper.revision}`}
             savedPaper={current.savedPaper}
-            onChange={(item) => update(item, "Reading notes and status saved.")}
+            onChange={update}
+            onEdit={() => setNotice("")}
             onRemove={() => update(null, "Paper removed from your saved papers.")}
             onReload={() => setAttempt((value) => value + 1)}
           />

@@ -41,10 +41,10 @@ export default function SavedPapersPage() {
     setNotice(message);
     setAttempt((value) => value + 1);
   }
-  function updateItem(savedPaper) {
-    setNotice("Reading notes and status saved.");
+  function updateItem(savedPaper, message) {
+    setNotice(message);
     if (status && savedPaper.readingStatus !== status) {
-      reload("Reading notes and status saved.");
+      reload(message);
       return;
     }
     setResult((previous) =>
@@ -143,6 +143,7 @@ export default function SavedPapersPage() {
                     onChange={updateItem}
                     onRemove={() => reload("Paper removed from your saved papers.")}
                     onReload={() => reload()}
+                    onEdit={() => setNotice("")}
                   />
                 </li>
               ))}

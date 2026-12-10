@@ -2,11 +2,12 @@ import PropTypes from "prop-types";
 import { savedPaperEntry } from "./propTypes.js";
 import { readingStatuses } from "./savedPaperRequest.js";
 import SavedPaperEditor from "./SavedPaperEditor.jsx";
+import SavedNotePreview from "./SavedNotePreview.jsx";
 import "./SavedPaperEntry.css";
 
 const dates = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
-export default function SavedPaperEntry({ item, onOpen, onChange, onRemove, onReload }) {
+export default function SavedPaperEntry({ item, onOpen, onChange, onRemove, onReload, onEdit }) {
   const paper = item.paper;
   return (
     <article className="saved-paper-entry">
@@ -37,12 +38,7 @@ export default function SavedPaperEntry({ item, onOpen, onChange, onRemove, onRe
         Saved {dates.format(new Date(item.createdAt))}
         {paper && <> · {new Intl.NumberFormat("en").format(paper.citedByCount ?? 0)} citations</>}
       </p>
-      {item.notes && (
-        <p className="saved-notes-preview">
-          {item.notes.slice(0, 180)}
-          {item.notes.length > 180 ? "…" : ""}
-        </p>
-      )}
+      <SavedNotePreview notes={item.notes} />
       <details className="saved-entry-notes">
         <summary>{readingStatuses[item.readingStatus]} · Notes and reading status</summary>
         <SavedPaperEditor
@@ -51,6 +47,7 @@ export default function SavedPaperEntry({ item, onOpen, onChange, onRemove, onRe
           onChange={onChange}
           onRemove={onRemove}
           onReload={onReload}
+          onEdit={onEdit}
         />
       </details>
     </article>
@@ -63,4 +60,5 @@ SavedPaperEntry.propTypes = {
   onChange: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
   onReload: PropTypes.func.isRequired,
+  onEdit: PropTypes.func.isRequired,
 };

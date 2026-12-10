@@ -3,9 +3,10 @@ import { savedPaper } from "./propTypes.js";
 import { useId, useState } from "react";
 import { useReader } from "./ReaderContext.js";
 import { readingStatuses, savedPaperPath, savedPaperRequest } from "./savedPaperRequest.js";
+import { savedPaperFeedback } from "./savedPaperFeedback.js";
 import "./SavedPaperEditor.css";
 
-export default function SavedPaperEditor({ savedPaper, onChange, onRemove, onReload }) {
+export default function SavedPaperEditor({ savedPaper, onChange, onRemove, onReload, onEdit }) {
   const { sessionExpired } = useReader();
   const hintId = useId();
   const [notes, setNotes] = useState(savedPaper.notes);
@@ -16,6 +17,7 @@ export default function SavedPaperEditor({ savedPaper, onChange, onRemove, onRel
   const changed = notes !== savedPaper.notes || status !== savedPaper.readingStatus;
 
   async function mutate(remove) {
+    onEdit();
     setPending(true);
     setError(null);
     try {
@@ -27,7 +29,7 @@ export default function SavedPaperEditor({ savedPaper, onChange, onRemove, onRel
         },
       });
       if (remove) onRemove();
-      else onChange(data.savedPaper);
+      else onChange(data.savedPaper, savedPaperFeedback(savedPaper, data.savedPaper));
     } catch (requestError) {
       setError(requestError);
       if (requestError.status === 401) sessionExpired();
@@ -48,7 +50,13 @@ export default function SavedPaperEditor({ savedPaper, onChange, onRemove, onRel
         <fieldset disabled={pending}>
           <label>
             Reading status
-            <select value={status} onChange={(event) => setStatus(event.target.value)}>
+            <select
+              value={status}
+              onChange={(event) => {
+                setStatus(event.target.value);
+                onEdit();
+              }}
+            >
               {Object.entries(readingStatuses).map(([value, label]) => (
                 <option key={value} value={value}>
                   {label}
@@ -60,7 +68,10 @@ export default function SavedPaperEditor({ savedPaper, onChange, onRemove, onRel
             Notes
             <textarea
               value={notes}
-              onChange={(event) => setNotes(event.target.value)}
+              onChange={(event) => {
+                setNotes(event.target.value);
+                onEdit();
+              }}
               maxLength={10000}
               rows={4}
               aria-describedby={hintId}
@@ -117,4 +128,5 @@ SavedPaperEditor.propTypes = {
   onChange: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
   onReload: PropTypes.func.isRequired,
+  onEdit: PropTypes.func.isRequired,
 };

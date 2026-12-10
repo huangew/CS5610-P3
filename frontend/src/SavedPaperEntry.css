@@ -27,9 +27,6 @@
   font-size: var(--font-small);
   font-style: italic;
 }
-.saved-notes-preview {
-  white-space: pre-wrap;
-}
 .saved-entry-notes {
   margin-top: 0.7rem;
 }

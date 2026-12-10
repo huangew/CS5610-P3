@@ -1,0 +1,6 @@
+.saved-notes-preview {
+  white-space: pre-wrap;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--rule);
+  overflow-wrap: anywhere;
+}
