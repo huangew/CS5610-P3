@@ -51,6 +51,7 @@ export default function PaperSaveButton({ paper, saved, loading, unavailable, on
       >
         {label}
       </button>
+      {saved && <a href="/saved-papers">View saved papers</a>}
       {error && (
         <span className="paper-save-error" role="alert">
           {error}

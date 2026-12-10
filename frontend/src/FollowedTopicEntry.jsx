@@ -5,7 +5,7 @@ import { useReader } from "./ReaderContext.js";
 import { shortTopicId, topicRequest } from "./topicRequest.js";
 import "./FollowedTopicEntry.css";
 
-export default function FollowedTopicEntry({ item, onChange, onRemove, onReload }) {
+export default function FollowedTopicEntry({ item, onChange, onRemove, onReload, onBrowse }) {
   const { sessionExpired } = useReader();
   const [note, setNote] = useState(item.note);
   const [pending, setPending] = useState(false);
@@ -35,6 +35,22 @@ export default function FollowedTopicEntry({ item, onChange, onRemove, onReload 
   return (
     <article className="followed-topic-entry">
       <h3>{item.name}</h3>
+      <div className="topic-actions">
+        <button
+          type="button"
+          aria-label={`Recent papers for ${item.name}`}
+          onClick={() => onBrowse(item.topicId, "recent")}
+        >
+          Recent papers
+        </button>
+        <button
+          type="button"
+          aria-label={`Compare universities for ${item.name}`}
+          onClick={() => onBrowse(item.topicId, "comparison")}
+        >
+          Compare universities
+        </button>
+      </div>
       <p className="topic-check-time">
         {item.topicId.split("/").at(-1)} · Last checked:{" "}
         {item.lastCheckedAt
@@ -100,4 +116,5 @@ FollowedTopicEntry.propTypes = {
   onChange: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
   onReload: PropTypes.func.isRequired,
+  onBrowse: PropTypes.func.isRequired,
 };

@@ -41,3 +41,12 @@
 .topic-university-comparison thead th:last-child {
   text-align: right;
 }
+.topic-comparison-leaders {
+  padding: 0.6rem;
+  border-left: 3px solid var(--accent);
+  background: #f4f0e9;
+}
+
+.topic-leading-university {
+  font-weight: 700;
+}

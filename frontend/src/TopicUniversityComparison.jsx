@@ -1,14 +1,18 @@
+import PropTypes from "prop-types";
 import { followedTopics } from "./propTypes.js";
 import { useEffect, useState } from "react";
 import { shortTopicId, topicRequest } from "./topicRequest.js";
 import "./TopicUniversityComparison.css";
 
-export default function TopicUniversityComparison({ followedTopics }) {
-  const [topic, setTopic] = useState(followedTopics[0].topicId);
+export default function TopicUniversityComparison({
+  followedTopics,
+  selectedTopicId: topic,
+  onSelectTopic,
+}) {
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
-  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState(null);
   const key = `${topic}:${month}:${attempt}`;
   useEffect(() => {
     if (!month) return;
@@ -27,17 +31,23 @@ export default function TopicUniversityComparison({ followedTopics }) {
   }, [topic, month, key]);
   const current = result?.key === key ? result : null;
   const rows = current?.data?.universities;
+  const pageCount = Math.max(1, Math.ceil((rows?.length ?? 0) / 20));
+  const page = pagination?.key === key ? Math.min(pagination.page, pageCount) : 1;
+  const topicName = followedTopics.find((item) => item.topicId === topic)?.name;
+  const highestCount = rows?.length ? Math.max(...rows.map((row) => row.papers)) : 0;
+  const leaders = rows?.filter((row) => row.papers === highestCount) ?? [];
   return (
     <section className="topic-university-comparison" aria-labelledby="topic-universities-heading">
-      <h2 id="topic-universities-heading">4. University comparison</h2>
+      <h2 id="topic-universities-heading" tabIndex={-1}>
+        4. University comparison
+      </h2>
       <div className="topic-comparison-filters">
         <label>
           Primary topic
           <select
             value={topic}
             onChange={(event) => {
-              setTopic(event.target.value);
-              setPage(1);
+              onSelectTopic(event.target.value);
             }}
           >
             {followedTopics.map((item) => (
@@ -54,7 +64,6 @@ export default function TopicUniversityComparison({ followedTopics }) {
             value={month}
             onChange={(event) => {
               setMonth(event.target.value);
-              setPage(1);
             }}
           />
         </label>
@@ -77,9 +86,17 @@ export default function TopicUniversityComparison({ followedTopics }) {
         </p>
       ) : rows?.length ? (
         <>
+          <p className="topic-comparison-leaders" role="status">
+            {topicName} · {month}: {leaders.map((row) => row.name).join(", ")}{" "}
+            {leaders.length === 1 ? "has" : "are tied for"} the highest count, with{" "}
+            {highestCount.toLocaleString("en")} {highestCount === 1 ? "paper" : "papers"}
+            {leaders.length > 1 ? " each" : ""}.
+          </p>
           <div className="topic-table-scroll">
             <table>
-              <caption>University paper counts · {month}</caption>
+              <caption>
+                {topicName} · University paper counts · {month}
+              </caption>
               <thead>
                 <tr>
                   <th scope="col">Rank</th>
@@ -89,7 +106,10 @@ export default function TopicUniversityComparison({ followedTopics }) {
               </thead>
               <tbody>
                 {rows.slice((page - 1) * 20, page * 20).map((row) => (
-                  <tr key={row.id}>
+                  <tr
+                    key={row.id}
+                    className={row.papers === highestCount ? "topic-leading-university" : undefined}
+                  >
                     <td>{row.rank}</td>
                     <th scope="row">
                       <a
@@ -108,17 +128,17 @@ export default function TopicUniversityComparison({ followedTopics }) {
             <button
               type="button"
               disabled={page === 1}
-              onClick={() => setPage((value) => value - 1)}
+              onClick={() => setPagination({ key, page: page - 1 })}
             >
               Previous
             </button>
             <span>
-              Page {page} of {Math.ceil(rows.length / 20)}
+              Page {page} of {pageCount}
             </span>
             <button
               type="button"
               disabled={page * 20 >= rows.length}
-              onClick={() => setPage((value) => value + 1)}
+              onClick={() => setPagination({ key, page: page + 1 })}
             >
               Next
             </button>
@@ -138,4 +158,6 @@ export default function TopicUniversityComparison({ followedTopics }) {
 
 TopicUniversityComparison.propTypes = {
   followedTopics: followedTopics.isRequired,
+  selectedTopicId: PropTypes.string.isRequired,
+  onSelectTopic: PropTypes.func.isRequired,
 };

@@ -13,6 +13,7 @@ export default function MyTopicsPage() {
   const [result, setResult] = useState(null);
   const [attempt, setAttempt] = useState(0);
   const [notice, setNotice] = useState("");
+  const [views, setViews] = useState({ recent: "", comparison: "" });
   useEffect(() => {
     if (!userId) return;
     const controller = new AbortController();
@@ -52,7 +53,25 @@ export default function MyTopicsPage() {
     );
     setNotice(message);
   }
-  const selectionKey = items?.map((item) => item.topicId).join(",");
+  const recentTopic = items?.some((item) => item.topicId === views.recent) ? views.recent : "";
+  const comparisonTopic = items?.some((item) => item.topicId === views.comparison)
+    ? views.comparison
+    : (items?.[0]?.topicId ?? "");
+
+  function selectViewTopic(section, topicId) {
+    setViews((previous) => ({ ...previous, [section]: topicId }));
+  }
+
+  function openTopicView(topicId, section) {
+    selectViewTopic(section, topicId);
+    requestAnimationFrame(() => {
+      const heading = document.getElementById(
+        section === "recent" ? "recent-topics-heading" : "topic-universities-heading",
+      );
+      heading?.focus();
+      heading?.scrollIntoView({ block: "start" });
+    });
+  }
   return (
     <section className="research-index my-topics-page" aria-labelledby="my-topics-heading">
       <div className="index-heading">
@@ -88,12 +107,20 @@ export default function MyTopicsPage() {
           )}
           {items && (
             <>
-              <TopicSearch
-                followedTopics={items}
-                onFollow={(item) => update(item, "Topic followed.")}
-              />
+              <nav className="topic-section-links" aria-label="My Topics sections">
+                <a href="#followed-topics-heading">Followed topics</a>
+                {items.length > 0 && (
+                  <>
+                    <a href="#recent-topics-heading">Recent papers</a>
+                    <a href="#topic-universities-heading">Compare universities</a>
+                  </>
+                )}
+              </nav>
+              <TopicSearch followedTopics={items} onFollow={(item) => update(item, "")} />
               <section aria-labelledby="followed-topics-heading">
-                <h2 id="followed-topics-heading">2. Your followed topics</h2>
+                <h2 id="followed-topics-heading" tabIndex={-1}>
+                  2. Your followed topics
+                </h2>
                 {notice && <p role="status">{notice}</p>}
                 {!items.length && (
                   <p role="status">
@@ -117,15 +144,22 @@ export default function MyTopicsPage() {
                       setNotice("Topic unfollowed.");
                     }}
                     onReload={reload}
+                    onBrowse={openTopicView}
                   />
                 ))}
               </section>
               {items.length > 0 && (
                 <>
-                  <RecentTopicPapers key={`recent:${selectionKey}`} followedTopics={items} />
-                  <TopicUniversityComparison
-                    key={`universities:${selectionKey}`}
+                  <RecentTopicPapers
+                    key={`recent:${recentTopic}`}
                     followedTopics={items}
+                    selectedTopicId={recentTopic}
+                    onSelectTopic={(id) => selectViewTopic("recent", id)}
+                  />
+                  <TopicUniversityComparison
+                    followedTopics={items}
+                    selectedTopicId={comparisonTopic}
+                    onSelectTopic={(id) => selectViewTopic("comparison", id)}
                   />
                 </>
               )}

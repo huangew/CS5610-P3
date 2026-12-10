@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { followedTopics } from "./propTypes.js";
 import { useEffect, useState } from "react";
 import { useReader } from "./ReaderContext.js";
@@ -5,9 +6,12 @@ import PaperList from "./PaperList.jsx";
 import { topicRequest } from "./topicRequest.js";
 import "./RecentTopicPapers.css";
 
-export default function RecentTopicPapers({ followedTopics }) {
+export default function RecentTopicPapers({
+  followedTopics,
+  selectedTopicId: topic,
+  onSelectTopic,
+}) {
   const { sessionExpired } = useReader();
-  const [topic, setTopic] = useState("");
   const [page, setPage] = useState(1);
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
@@ -32,13 +36,15 @@ export default function RecentTopicPapers({ followedTopics }) {
   const current = result?.key === key ? result : null;
   return (
     <section className="recent-topic-papers" aria-labelledby="recent-topics-heading">
-      <h2 id="recent-topics-heading">3. Recent papers</h2>
+      <h2 id="recent-topics-heading" tabIndex={-1}>
+        3. Recent papers
+      </h2>
       <label>
         Followed topic
         <select
           value={topic}
           onChange={(event) => {
-            setTopic(event.target.value);
+            onSelectTopic(event.target.value);
             setPage(1);
           }}
         >
@@ -94,4 +100,6 @@ export default function RecentTopicPapers({ followedTopics }) {
 
 RecentTopicPapers.propTypes = {
   followedTopics: followedTopics.isRequired,
+  selectedTopicId: PropTypes.string.isRequired,
+  onSelectTopic: PropTypes.func.isRequired,
 };

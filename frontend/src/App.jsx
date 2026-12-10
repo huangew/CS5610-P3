@@ -82,6 +82,16 @@ export default function App() {
           <a href="/rankings" aria-current={isRankingsPage ? "page" : undefined}>
             Rankings
           </a>
+          {currentUser && (
+            <>
+              <a href="/saved-papers" aria-current={isSavedPage ? "page" : undefined}>
+                Saved Papers
+              </a>
+              <a href="/my-topics" aria-current={isTopicsPage ? "page" : undefined}>
+                My Topics
+              </a>
+            </>
+          )}
           <AccountMenu
             key={currentUser?.id ?? "guest"}
             loginOpen={loginOpen}

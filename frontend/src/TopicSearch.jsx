@@ -14,6 +14,7 @@ export default function TopicSearch({ followedTopics, onFollow }) {
   const [result, setResult] = useState(null);
   const [pending, setPending] = useState("");
   const [error, setError] = useState("");
+  const [followedName, setFollowedName] = useState("");
   const key = `${query}:${page}:${attempt}`;
   useEffect(() => {
     const controller = new AbortController();
@@ -32,12 +33,14 @@ export default function TopicSearch({ followedTopics, onFollow }) {
   async function follow(id) {
     setPending(id);
     setError("");
+    setFollowedName("");
     try {
       const { followedTopic } = await topicRequest("followed-topics", {
         method: "POST",
         body: { topicId: id },
       });
       onFollow(followedTopic);
+      setFollowedName(followedTopic.name);
     } catch (error) {
       setError(error.message);
       if (error.status === 401) sessionExpired();
@@ -81,6 +84,11 @@ export default function TopicSearch({ followedTopics, onFollow }) {
         </p>
       )}
       {error && <p role="alert">{error}</p>}
+      {followedName && (
+        <p role="status">
+          Following {followedName}. <a href="#followed-topics-heading">View followed topics</a>.
+        </p>
+      )}
       {current?.data && (
         <>
           {!current.data.topics.length && <p role="status">No primary topics match your search.</p>}
