@@ -22,7 +22,7 @@ export const monthLabel = (value) =>
   new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" }).format(
     new Date(`${value}-01T00:00:00Z`),
   );
-const colors = ["#7b2923", "#b29162", "#586f7c", "#6b7151", "#b28d91", "#8b8176"];
+const colors = ["#7b2923", "#a98759", "#586f7c", "#6b7151", "#a78286", "#8b8176"];
 
 export function Figure({ id, number: figureNumber, title, description, children, columns, rows }) {
   return (
@@ -34,7 +34,12 @@ export function Figure({ id, number: figureNumber, title, description, children,
       {children}
       <details className="figure-data">
         <summary>View data</summary>
-        <div className="analysis-table-scroll">
+        <div
+          className="analysis-table-scroll"
+          tabIndex={0}
+          role="region"
+          aria-label={`${title} Data table`}
+        >
           <table>
             <thead>
               <tr>
@@ -133,7 +138,7 @@ function Axes({ max, yLabel, xLabel, percentScale = false }) {
 export function TopicBars({ data, total }) {
   const max = Math.max(1, ...data.map((row) => row.count));
   return (
-    <div className="topic-bars" aria-label="Top primary research topics">
+    <div className="topic-bars" role="group" aria-label="Top primary research topics">
       {data.map((row) => (
         <div className="topic-bar-row" key={row.id}>
           <a href={`/papers?topic=${encodeURIComponent(row.name)}`}>{row.name}</a>
@@ -215,7 +220,6 @@ export function MonthlyLine({ data }) {
 }
 
 export function TypeDonut({ data, total }) {
-  let cumulative = 0;
   return (
     <div className="analysis-composition">
       <Plot label="Publication type composition" height={260} width={310} responsive>
@@ -223,8 +227,7 @@ export function TypeDonut({ data, total }) {
           <>
             {data.map((row, i) => {
               const fraction = row.count / total;
-              const offset = cumulative;
-              cumulative += fraction;
+              const offset = data.slice(0, i).reduce((sum, item) => sum + item.count / total, 0);
               return (
                 <circle
                   key={row.name}
@@ -278,15 +281,13 @@ function CompositionLegend({ data, total, counts = false }) {
 }
 
 export function AffiliationStack({ data, total }) {
-  let cumulative = 0;
   return (
     <>
       <Plot label="Mutually exclusive country affiliation groups" height={110} responsive>
         {(mark) => (
           <>
             {data.map((row, i) => {
-              const offset = cumulative;
-              cumulative += row.count / total;
+              const offset = data.slice(0, i).reduce((sum, item) => sum + item.count / total, 0);
               return (
                 <rect
                   key={row.name}
