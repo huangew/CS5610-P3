@@ -16,6 +16,8 @@ export const listedPaper = PropTypes.shape({
     .isRequired,
   publicationDate: PropTypes.string.isRequired,
   citedByCount: PropTypes.number,
+  sourceUrl: PropTypes.string,
+  doi: PropTypes.string,
 });
 
 const savedPaperFields = {

@@ -35,6 +35,8 @@ test(
           title: `Research ${index + 1}`,
           publicationDate: new Date(index < 42 ? "2026-02-01" : "2026-03-01"),
           citedByCount: 0,
+          sourceUrl: "https://publisher.example/research",
+          doi: "https://doi.org/10.1234/test",
           authors: [],
           institutions:
             index === 0
@@ -213,6 +215,8 @@ test(
           const all = [];
           for (let page = 1; page <= 3; page++) {
             const response = await api(`/papers?topicId=T1&page=${page}`);
+            assert.equal(response.body.papers[0].sourceUrl, "https://publisher.example/research");
+            assert.equal(response.body.papers[0].doi, "https://doi.org/10.1234/test");
             assert.equal(response.status, 200);
             assert.equal(response.cache, "private, no-store");
             assert.equal(response.body.papers.length, page === 3 ? 4 : 20);

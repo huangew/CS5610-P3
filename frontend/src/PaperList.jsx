@@ -5,6 +5,7 @@ import PaperDetails from "./PaperDetails.jsx";
 import PaperSaveButton from "./PaperSaveButton.jsx";
 import { useReader } from "./ReaderContext.js";
 import { savedPaperRequest } from "./savedPaperRequest.js";
+import { publicationLink } from "./publicationLink.js";
 import "./PaperList.css";
 
 const dateFormat = new Intl.DateTimeFormat("en", {
@@ -13,7 +14,7 @@ const dateFormat = new Intl.DateTimeFormat("en", {
 });
 const numberFormat = new Intl.NumberFormat("en");
 
-export default function PaperList({ papers, start }) {
+export default function PaperList({ papers, start, showPublicationLinks = false }) {
   const { user, sessionExpired } = useReader();
   const userId = user?.id;
   const [selectedPaper, setSelectedPaper] = useState(null);
@@ -68,6 +69,7 @@ export default function PaperList({ papers, start }) {
             .map(({ name }) => name)
             .filter(Boolean);
           const date = new Date(paper.publicationDate);
+          const publication = showPublicationLinks ? publicationLink(paper) : null;
 
           return (
             <li key={paper.openAlexId}>
@@ -97,6 +99,19 @@ export default function PaperList({ papers, start }) {
                     {numberFormat.format(paper.citedByCount)}{" "}
                     {paper.citedByCount === 1 ? "citation" : "citations"}
                   </span>
+                  {showPublicationLinks &&
+                    (publication ? (
+                      <a
+                        href={publication.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${publication.label}: ${paper.title} (opens in a new tab)`}
+                      >
+                        {publication.label}
+                      </a>
+                    ) : (
+                      <span>Publication link unavailable</span>
+                    ))}
                   <PaperSaveButton
                     key={userId ?? "guest"}
                     paper={paper}
@@ -126,4 +141,5 @@ export default function PaperList({ papers, start }) {
 PaperList.propTypes = {
   papers: PropTypes.arrayOf(listedPaper.isRequired).isRequired,
   start: PropTypes.number.isRequired,
+  showPublicationLinks: PropTypes.bool,
 };

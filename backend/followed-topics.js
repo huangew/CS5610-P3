@@ -36,6 +36,8 @@ export function recentPaperOptions(page) {
       institutions: 1,
       authors: { $slice: 4 },
       primaryTopic: 1,
+      sourceUrl: 1,
+      doi: 1,
     },
     sort: { publicationDate: -1, openAlexId: -1 },
     skip: (page - 1) * 20,

@@ -73,7 +73,11 @@ export default function RecentTopicPapers({
         )}
         {current?.data &&
           (current.data.papers.length ? (
-            <PaperList papers={current.data.papers} start={(page - 1) * 20 + 1} />
+            <PaperList
+              papers={current.data.papers}
+              start={(page - 1) * 20 + 1}
+              showPublicationLinks
+            />
           ) : (
             <p role="status">No papers are available for these followed topics.</p>
           ))}
