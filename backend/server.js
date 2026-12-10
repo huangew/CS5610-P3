@@ -15,6 +15,7 @@ import { createFollowedTopicRouter, ensureFollowedTopicIndexes } from "./followe
 import {
   createUniversityRankingsCache,
   createUniversityRankingsRouter,
+  ensureUniversityRankingIndexes,
 } from "./university-rankings.js";
 
 const envFile = new URL("../.env", import.meta.url);
@@ -91,6 +92,7 @@ app.get("/api/rankings", async (_req, res) => {
 try {
   await Promise.all([
     ensurePaperIndexes(papers),
+    ensureUniversityRankingIndexes(papers),
     ensureFollowedTopicIndexes(app.locals.db.collection("followedTopics"), papers),
     ensureSavedPaperIndexes(app.locals.db.collection("savedPapers")),
     configureAuth(app, client, sessionSecret),

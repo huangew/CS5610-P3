@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-const snapshot = (country) => ({
-  scope: { country },
+const snapshot = (country, field = "") => ({
+  scope: { country, field },
   byPapers: [],
   byCitations: [],
   byMeanCitations: [],
@@ -21,7 +21,10 @@ test("country snapshots never mix and concurrent identical requests share one fe
   storage(t, { getItem: () => null, setItem() {} });
   const fetch = t.mock.method(globalThis, "fetch", async (url) => ({
     ok: true,
-    json: async () => snapshot(new URL(url, "http://localhost").searchParams.get("country") ?? ""),
+    json: async () => {
+      const params = new URL(url, "http://localhost").searchParams;
+      return snapshot(params.get("country") ?? "", params.get("field") ?? "");
+    },
   }));
   const cache = await import("./universityRankingsCache.js?countries");
   const [ca, same, us] = await Promise.all([
@@ -35,6 +38,11 @@ test("country snapshots never mix and concurrent identical requests share one fe
   assert.equal(cache.readUniversityRankings("CA").scope.country, "CA");
   await cache.loadUniversityRankings("CA");
   assert.equal(fetch.mock.callCount(), 2);
+  const field = await cache.loadUniversityRankings("CA", "17");
+  assert.equal(field.scope.field, "17");
+  assert.equal(fetch.mock.callCount(), 3);
+  assert.equal(cache.readUniversityRankings("CA").scope.field, "");
+  assert.equal(cache.readUniversityRankings("CA", "17").scope.field, "17");
 });
 
 test("an unavailable scope cannot display another country's cached result", async (t) => {

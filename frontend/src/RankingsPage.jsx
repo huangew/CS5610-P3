@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import PaperDetails from "./PaperDetails.jsx";
 import { loadRankings, readRankings } from "./rankingsCache.js";
 import { loadUniversityRankings, readUniversityRankings } from "./universityRankingsCache.js";
+import { researchFields } from "../../shared/researchFields.mjs";
 import "./RankingsPage.css";
 
 const boards = [
@@ -72,23 +73,29 @@ export default function RankingsPage() {
   const [page, setPage] = useState(1);
   const [selectedPaper, setSelectedPaper] = useState(null);
   const [country, setCountry] = useState("");
+  const [field, setField] = useState("");
+  const universityScope = `${country}:${field}`;
   const [universityResult, setUniversityResult] = useState(null);
 
   useEffect(() => {
     if (board !== "universities") return;
     let active = true;
-    loadUniversityRankings(country)
+    loadUniversityRankings(country, field)
       .then((data) => {
-        if (active) setUniversityResult({ country, data });
+        if (active) setUniversityResult({ key: universityScope, data });
       })
       .catch(() => {
         if (active)
-          setUniversityResult({ country, data: readUniversityRankings(country), error: true });
+          setUniversityResult({
+            key: universityScope,
+            data: readUniversityRankings(country, field),
+            error: true,
+          });
       });
     return () => {
       active = false;
     };
-  }, [board, country, attempt]);
+  }, [board, country, field, universityScope, attempt]);
 
   useEffect(() => {
     let active = true;
@@ -131,11 +138,13 @@ export default function RankingsPage() {
       ? "byPapers"
       : "byCitations";
   const universityData =
-    universityResult?.country === country ? universityResult.data : readUniversityRankings(country);
+    universityResult?.key === universityScope
+      ? universityResult.data
+      : readUniversityRankings(country, field);
   const rankingData = board === "universities" ? universityData : data;
   const rankingFailed =
     board === "universities"
-      ? universityResult?.country === country && universityResult.error
+      ? universityResult?.key === universityScope && universityResult.error
       : failed;
   const rows =
     (board === "universities"
@@ -155,6 +164,8 @@ export default function RankingsPage() {
   const snapshotAvailable = Number.isFinite(Date.parse(rankingData?.calculatedAt));
   const countryLabel =
     country === "US" ? "United States" : country === "CA" ? "Canada" : "All countries";
+  const fieldLabel =
+    researchFields.find((item) => item.id === field)?.name ?? "All research fields";
 
   return (
     <article className="rankings-page">
@@ -239,6 +250,24 @@ export default function RankingsPage() {
                 <option value="CA">Canada</option>
               </select>
             </label>
+            <label htmlFor="ranking-field">
+              Research field
+              <select
+                id="ranking-field"
+                value={field}
+                onChange={(event) => {
+                  setField(event.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="">All research fields</option>
+                {researchFields.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </label>
           </fieldset>
         )}
         <aside className="ranking-context" aria-label="Ranking scope and method">
@@ -247,8 +276,15 @@ export default function RankingsPage() {
           </p>
           <p>
             <strong>Scope:</strong> 2026 papers in PaperPulse's U.S. and Canadian university index,
-            across all topics and publication months.{" "}
-            {board === "universities" && <>University country: {countryLabel}. </>}
+            {board === "universities" ? (
+              <>
+                {" "}
+                across all publication months. University country: {countryLabel}. Research field:{" "}
+                {fieldLabel}.{" "}
+              </>
+            ) : (
+              " across all topics and publication months. "
+            )}
             This is not a worldwide university ranking.
           </p>
           <p>
@@ -275,6 +311,12 @@ export default function RankingsPage() {
           )}
         </aside>
         <p className="ranking-note">{config.note}</p>
+        {board === "universities" && (
+          <p className="ranking-note">
+            Research fields use each paper's main research topic. Additional topic tags are
+            excluded. University links open their full paper lists across all fields.
+          </p>
+        )}
         {meanRanking && (
           <p className="ranking-note">
             Mean citations = total recorded citations ÷ papers with citation data. All universities
@@ -296,7 +338,7 @@ export default function RankingsPage() {
                 <caption>
                   {board === "papers" ? "Papers" : config.label} ranked by{" "}
                   {scoreLabel.toLowerCase()} · Top {rows.length} entries
-                  {board === "universities" && ` · ${countryLabel}`}
+                  {board === "universities" && ` · ${countryLabel} · ${fieldLabel}`}
                 </caption>
                 <thead>
                   <tr>

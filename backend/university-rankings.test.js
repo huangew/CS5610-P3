@@ -10,6 +10,7 @@ import {
   createUniversityRankingsRouter,
   selectUniversityRankings,
   universityCountry,
+  universityField,
 } from "./university-rankings.js";
 
 test("country scopes reject repeated values, objects and unsupported countries", () => {
@@ -17,6 +18,14 @@ test("country scopes reject repeated values, objects and unsupported countries",
   for (const value of ["US", "CA", ""]) assert.equal(universityCountry(value), value);
   for (const value of [["US", "CA"], { $ne: "" }, "GB", null])
     assert.throws(() => universityCountry(value));
+});
+
+test("research fields normalize OpenAlex IDs and reject topics, objects and unknown IDs", () => {
+  assert.equal(universityField(undefined), "");
+  assert.equal(universityField("https://openalex.org/fields/17"), "17");
+  assert.equal(universityField("27"), "27");
+  for (const value of [["17"], { $ne: "" }, "T17", "1700", "99", null])
+    assert.throws(() => universityField(value));
 });
 
 test("country ranks are recomputed across the complete population before the top-100 cutoff", () => {
@@ -69,7 +78,39 @@ test(
           { institutions: [other], citedByCount: 20 },
           { institutions: [unknown], citedByCount: null },
           { institutions: [us], citedByCount: -1 },
-        ].map((paper, index) => ({ ...paper, openAlexId: id(`W${index + 1}`) })),
+        ].map((paper, index) => ({
+          ...paper,
+          openAlexId: id(`W${index + 1}`),
+          ...(index < 6
+            ? {
+                primaryTopic: {
+                  fieldId: `https://openalex.org/fields/${[2, 4].includes(index) ? "27" : "17"}`,
+                },
+              }
+            : {}),
+          topics: [{ fieldId: "https://openalex.org/fields/17" }],
+        })),
+      );
+      await t.test(
+        "field and country combine using primary fields, without including secondary tags or missing fields",
+        async () => {
+          const cs = await calculateUniversityRankings(papers, "17");
+          const canada = selectUniversityRankings(cs, "CA");
+          assert.equal(canada.scope.field, "17");
+          assert.equal(canada.byPapers[0].papers, 1);
+          assert.equal(canada.byPapers[0].citations, 10);
+          const medicine = selectUniversityRankings(
+            await calculateUniversityRankings(papers, "27"),
+            "US",
+          );
+          assert.equal(medicine.byPapers.length, 1);
+          assert.equal(medicine.byPapers[0].id, other.id);
+          assert.equal(medicine.byPapers[0].meanCitations, 20);
+          assert.equal(
+            selectUniversityRankings(await calculateUniversityRankings(papers, "36")).total,
+            0,
+          );
+        },
       );
       const snapshot = await calculateUniversityRankings(papers);
       await t.test(
@@ -114,6 +155,11 @@ test(
         assert.equal((await fetch(`${base}?country=GB`)).status, 400);
         assert.equal((await fetch(`${base}?country=US&country=CA`)).status, 400);
         assert.equal((await fetch(`${base}?country[$ne]=US`)).status, 400);
+        const scoped = await (await fetch(`${base}?country=CA&field=17`)).json();
+        assert.deepEqual(scoped.scope, { country: "CA", field: "17" });
+        assert.equal(scoped.byPapers[0].papers, 1);
+        assert.equal((await fetch(`${base}?field=17&field=27`)).status, 400);
+        assert.equal((await fetch(`${base}?field=999`)).status, 400);
       });
     } finally {
       cache?.stop();
