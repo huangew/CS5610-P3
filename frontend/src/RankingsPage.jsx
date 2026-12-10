@@ -4,6 +4,7 @@ import PaperDetails from "./PaperDetails.jsx";
 import { loadRankings, readRankings } from "./rankingsCache.js";
 import { loadUniversityRankings, readUniversityRankings } from "./universityRankingsCache.js";
 import { researchFields } from "../../shared/researchFields.mjs";
+import UniversityRankingComparison from "./UniversityRankingComparison.jsx";
 import "./RankingsPage.css";
 
 const boards = [
@@ -269,6 +270,14 @@ export default function RankingsPage() {
               </select>
             </label>
           </fieldset>
+        )}
+        {board === "universities" && (
+          <UniversityRankingComparison
+            key={universityScope}
+            country={country}
+            field={field}
+            scopeLabel={`${countryLabel} · ${fieldLabel}`}
+          />
         )}
         <aside className="ranking-context" aria-label="Ranking scope and method">
           <p>

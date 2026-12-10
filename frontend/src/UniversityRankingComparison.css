@@ -1,0 +1,75 @@
+.university-ranking-comparison {
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+  border: 1px solid var(--rule);
+}
+
+.university-ranking-comparison > summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.university-ranking-comparison p {
+  font-size: var(--font-small);
+}
+
+.university-ranking-pickers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.university-ranking-pickers > fieldset {
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+}
+
+.university-comparison-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.university-comparison-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.university-ranking-comparison-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 29rem;
+  font-size: var(--font-small);
+}
+
+.university-ranking-comparison-table caption {
+  text-align: left;
+  margin: 0.5rem 0;
+}
+
+.university-ranking-comparison-table :is(th, td) {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.university-ranking-comparison-table small {
+  display: block;
+  color: var(--muted-ink);
+}
+
+@media (max-width: 40rem) {
+  .university-ranking-pickers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .university-ranking-comparison-table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: var(--font-caption);
+  }
+}

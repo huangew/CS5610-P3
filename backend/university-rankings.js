@@ -102,6 +102,51 @@ export function selectUniversityRankings(snapshot, country = "") {
   };
 }
 
+export function universityIdentity(value) {
+  const id =
+    typeof value === "string"
+      ? value.match(/^(?:https:\/\/openalex\.org\/)?(I[1-9][0-9]{0,19})$/)?.[1]
+      : null;
+  if (!id) throw new Error("Choose two valid OpenAlex university IDs.");
+  return `https://openalex.org/${id}`;
+}
+
+function scopeMetadata(snapshot, country) {
+  return {
+    scope: { country, field: snapshot.field ?? "" },
+    calculatedAt: snapshot.calculatedAt,
+    nextRefreshAt: snapshot.nextRefreshAt,
+  };
+}
+
+export function universityCatalog(snapshot, country = "") {
+  universityCountry(country);
+  return {
+    ...scopeMetadata(snapshot, country),
+    universities: snapshot.universities
+      .filter((row) => !country || row.country === country)
+      .map(({ id, name, country }) => ({ id, name, country }))
+      .sort((a, b) => a.name.localeCompare(b.name, "en") || a.id.localeCompare(b.id)),
+  };
+}
+
+export function compareUniversityRankings(snapshot, country, first, second) {
+  universityCountry(country);
+  const ids = [universityIdentity(first), universityIdentity(second)];
+  if (ids[0] === ids[1]) throw new Error("Choose two different universities.");
+  const universities = ids.map((id) =>
+    snapshot.universities.find((row) => row.id === id && (!country || row.country === country)),
+  );
+  if (universities.some((row) => !row)) {
+    const error = new Error(
+      "One or both universities have no papers in the selected country and research field.",
+    );
+    error.status = 404;
+    throw error;
+  }
+  return { ...scopeMetadata(snapshot, country), universities };
+}
+
 export function createUniversityRankingsCache(papers, snapshots) {
   const caches = new Map();
   return {
@@ -126,27 +171,43 @@ export function createUniversityRankingsCache(papers, snapshots) {
 
 export function createUniversityRankingsRouter(cache) {
   const router = Router();
-  router.get("/", async (req, res) => {
-    let country;
-    let field;
-    try {
-      if (Object.keys(req.query).some((key) => !["country", "field"].includes(key)))
-        throw new Error("Unsupported university ranking filter.");
-      country = universityCountry(req.query.country);
-      field = universityField(req.query.field);
-    } catch (error) {
-      return res.status(400).json({ error: error.message });
-    }
-    try {
-      const data = selectUniversityRankings(await cache.get(field), country);
-      const maxAge = Math.max(0, Math.floor((Date.parse(data.nextRefreshAt) - Date.now()) / 1000));
-      return res.set("Cache-Control", `public, max-age=${maxAge}`).json(data);
-    } catch (error) {
-      console.error(`University rankings unavailable (${error.name}).`);
-      return res
-        .status(503)
-        .json({ error: "University rankings are temporarily unavailable. Please try again." });
-    }
-  });
+  function handle(build, comparison = false) {
+    return async (req, res) => {
+      let country;
+      let field;
+      let left, right;
+      try {
+        const allowed = ["country", "field", ...(comparison ? ["left", "right"] : [])];
+        if (Object.keys(req.query).some((key) => !allowed.includes(key)))
+          throw new Error("Unsupported university ranking filter.");
+        country = universityCountry(req.query.country);
+        field = universityField(req.query.field);
+        if (comparison) {
+          left = universityIdentity(req.query.left);
+          right = universityIdentity(req.query.right);
+          if (left === right) throw new Error("Choose two different universities.");
+        }
+      } catch (error) {
+        return res.status(400).json({ error: error.message });
+      }
+      try {
+        const data = build(await cache.get(field), country, left, right);
+        const maxAge = Math.max(
+          0,
+          Math.floor((Date.parse(data.nextRefreshAt) - Date.now()) / 1000),
+        );
+        return res.set("Cache-Control", `public, max-age=${maxAge}`).json(data);
+      } catch (error) {
+        if (error.status === 404) return res.status(404).json({ error: error.message });
+        console.error(`University rankings unavailable (${error.name}).`);
+        return res
+          .status(503)
+          .json({ error: "University rankings are temporarily unavailable. Please try again." });
+      }
+    };
+  }
+  router.get("/", handle(selectUniversityRankings));
+  router.get("/catalog", handle(universityCatalog));
+  router.get("/compare", handle(compareUniversityRankings, true));
   return router;
 }

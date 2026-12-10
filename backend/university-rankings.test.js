@@ -11,6 +11,9 @@ import {
   selectUniversityRankings,
   universityCountry,
   universityField,
+  universityCatalog,
+  compareUniversityRankings,
+  universityIdentity,
 } from "./university-rankings.js";
 
 test("country scopes reject repeated values, objects and unsupported countries", () => {
@@ -26,6 +29,37 @@ test("research fields normalize OpenAlex IDs and reject topics, objects and unkn
   assert.equal(universityField("27"), "27");
   for (const value of [["17"], { $ne: "" }, "T17", "1700", "99", null])
     assert.throws(() => universityField(value));
+});
+
+test("comparison includes universities below the ranking cutoff and preserves missing citations", () => {
+  const universities = Array.from({ length: 102 }, (_, i) => ({
+    id: `https://openalex.org/I${i + 1}`,
+    name: `University ${i + 1}`,
+    country: "US",
+    papers: 102 - i,
+    citations: i === 101 ? 0 : 10,
+    citationKnown: i === 101 ? 0 : 1,
+    meanCitations: i === 101 ? null : 10,
+  }));
+  const snapshot = { universities, field: "17", calculatedAt: "2026-12-09T00:00:00Z" };
+  assert.equal(universityCatalog(snapshot, "US").universities.length, 102);
+  assert(!selectUniversityRankings(snapshot).byPapers.some((row) => row.id.endsWith("/I102")));
+  const comparison = compareUniversityRankings(snapshot, "US", "I101", "https://openalex.org/I102");
+  assert.deepEqual(
+    comparison.universities.map((row) => row.papers),
+    [2, 1],
+  );
+  assert.equal(comparison.universities[1].meanCitations, null);
+  assert.equal(comparison.universities[1].citationKnown, 0);
+  assert.deepEqual(comparison.scope, { country: "US", field: "17" });
+  assert.equal(comparison.calculatedAt, snapshot.calculatedAt);
+  assert.throws(
+    () => compareUniversityRankings(snapshot, "US", "I1", "https://openalex.org/I1"),
+    /different/,
+  );
+  assert.throws(() => compareUniversityRankings(snapshot, "CA", "I1", "I2"), /no papers/);
+  for (const value of [undefined, ["I1"], { $ne: "" }, "I0", "T1", "https://evil.org/I1"])
+    assert.throws(() => universityIdentity(value));
 });
 
 test("country ranks are recomputed across the complete population before the top-100 cutoff", () => {
@@ -160,6 +194,24 @@ test(
         assert.equal(scoped.byPapers[0].papers, 1);
         assert.equal((await fetch(`${base}?field=17&field=27`)).status, 400);
         assert.equal((await fetch(`${base}?field=999`)).status, 400);
+        const catalog = await (await fetch(`${base}/catalog?country=US&field=17`)).json();
+        assert.equal(catalog.universities.length, 3);
+        const compared = await (
+          await fetch(`${base}/compare?country=US&field=17&left=I1&right=I3`)
+        ).json();
+        assert.deepEqual(compared.scope, { country: "US", field: "17" });
+        assert.deepEqual(
+          compared.universities.map((row) => row.papers),
+          [2, 1],
+        );
+        assert.equal(compared.universities[0].meanCitations, 5);
+        assert.equal(compared.universities[1].meanCitations, null);
+        assert.equal(compared.calculatedAt, catalog.calculatedAt);
+        assert.equal((await fetch(`${base}/compare?left=I1&right=I1`)).status, 400);
+        assert.equal((await fetch(`${base}/compare?left=I1`)).status, 400);
+        assert.equal((await fetch(`${base}/compare?left=I1&left=I2&right=I3`)).status, 400);
+        assert.equal((await fetch(`${base}/compare?country=CA&left=I1&right=I2`)).status, 404);
+        assert.equal((await fetch(`${base}/compare?left=I999&right=I2`)).status, 404);
       });
     } finally {
       cache?.stop();
