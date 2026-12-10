@@ -1,0 +1,53 @@
+.paper-search .paper-search-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.paper-search .paper-filters {
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.paper-search-actions,
+.applied-paper-filters ul,
+.applied-paper-filters li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.applied-paper-filters {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+}
+
+.applied-paper-filters h2 {
+  margin: 0;
+  font-size: var(--font-body);
+}
+
+.applied-paper-filters p {
+  margin: 0.35rem 0 0;
+  font-size: var(--font-small);
+}
+
+.applied-paper-filters ul {
+  padding: 0;
+  margin: 0.5rem 0;
+  list-style: none;
+}
+
+.applied-paper-filters li {
+  max-width: 100%;
+  padding-left: 0.5rem;
+  border: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  .paper-search .paper-search-fields,
+  .paper-search .paper-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

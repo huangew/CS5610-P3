@@ -1,16 +1,13 @@
 import { useEffect, useState } from "react";
 import PaperList from "./PaperList.jsx";
 import UniversityFilter from "./UniversityFilter.jsx";
-
-const initialQuery = {
-  subject: "",
-  author: "",
-  topic: "",
-  institution: "",
-  month: "",
-  sort: "citations_desc",
-  page: 1,
-};
+import {
+  defaultPaperSearch,
+  hasPaperSearchChanges,
+  paperSearchParams,
+  readPaperSearch,
+} from "./paperSearchState.js";
+import "./PaperIndex.css";
 
 async function fetchJson(path, signal) {
   const response = await fetch(path, { signal });
@@ -19,28 +16,21 @@ async function fetchJson(path, signal) {
 }
 
 export default function PaperIndex() {
-  const [query, setQuery] = useState(() => {
-    const params = new URLSearchParams(window.location.search);
-    const institution = params.get("institution") ?? "";
-    const month = params.get("month") ?? "";
-
-    return {
-      ...initialQuery,
-      subject: (params.get("subject") ?? "").slice(0, 120),
-      author: (params.get("author") ?? "").slice(0, 120),
-      topic: (params.get("topic") ?? "").slice(0, 120),
-      institution: /^I[1-9]\d*$/.test(institution) ? `https://openalex.org/${institution}` : "",
-      month: /^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(month) ? month : "",
-    };
-  });
-  const [search, setSearch] = useState(() => ({
-    subject: query.subject,
-    author: query.author,
-    topic: query.topic,
-  }));
+  const [query, setQuery] = useState(() => readPaperSearch(window.location.search));
+  const [search, setSearch] = useState(query);
   const [result, setResult] = useState(null);
   const [universities, setUniversities] = useState([]);
   const [universityError, setUniversityError] = useState(false);
+
+  useEffect(() => {
+    function restoreSearch() {
+      const restored = readPaperSearch(window.location.search);
+      setQuery(restored);
+      setSearch(restored);
+    }
+    window.addEventListener("popstate", restoreSearch);
+    return () => window.removeEventListener("popstate", restoreSearch);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -54,15 +44,7 @@ export default function PaperIndex() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const params = new URLSearchParams({
-      sort: query.sort,
-      page: String(query.page),
-    });
-    if (query.institution) params.set("institution", query.institution);
-    if (query.month) params.set("month", query.month);
-    for (const key of ["subject", "author", "topic"]) {
-      if (query[key]) params.set(key, query[key]);
-    }
+    const params = paperSearchParams(query);
 
     fetchJson(`/api/papers?${params}`, controller.signal)
       .then((data) => {
@@ -77,30 +59,45 @@ export default function PaperIndex() {
   const current = result?.query === query ? result : null;
   const data = current?.data;
   const loading = current === null;
+  const dirty = hasPaperSearchChanges(search, query);
+  const selectedUniversity = universities.find((item) => item.id === query.institution);
+  const appliedFilters = [
+    ["subject", "Paper title", query.subject],
+    ["author", "Author", query.author],
+    ["topic", "Research topic", query.topic],
+    ["institution", "University", selectedUniversity?.name ?? query.institution.split("/").at(-1)],
+    ["month", "Publication month", query.month],
+  ].filter(([key]) => query[key]);
+
+  function applyQuery(next, keepDraft = false) {
+    const url = `${window.location.pathname}?${paperSearchParams(next)}`;
+    if (url !== `${window.location.pathname}${window.location.search}`)
+      window.history.pushState(null, "", url);
+    setQuery(next);
+    if (!keepDraft) setSearch(next);
+  }
 
   function changeFilter(event) {
     const { name, value } = event.target;
-    setQuery((previous) => ({ ...previous, [name]: value, page: 1 }));
+    setSearch((previous) => ({ ...previous, [name]: value }));
   }
 
   function changePage(offset) {
-    setQuery((previous) => ({ ...previous, page: previous.page + offset }));
+    applyQuery({ ...query, page: query.page + offset });
   }
 
   function submitSearch(event) {
     event.preventDefault();
-    setQuery((previous) => ({
-      ...previous,
-      subject: search.subject.trim(),
-      author: search.author.trim(),
-      topic: search.topic.trim(),
-      page: 1,
-    }));
+    applyQuery(readPaperSearch(paperSearchParams({ ...search, page: 1 })));
   }
 
   function resetFilters() {
-    setSearch({ subject: "", author: "", topic: "" });
-    setQuery(initialQuery);
+    applyQuery({ ...defaultPaperSearch });
+  }
+
+  function removeFilter(key) {
+    applyQuery({ ...query, [key]: defaultPaperSearch[key], page: 1 }, true);
+    setSearch((previous) => ({ ...previous, [key]: defaultPaperSearch[key] }));
   }
 
   return (
@@ -119,7 +116,7 @@ export default function PaperIndex() {
       >
         <div className="paper-search-fields">
           <label>
-            Subject (title)
+            Paper title
             <input
               type="search"
               name="subject"
@@ -147,7 +144,7 @@ export default function PaperIndex() {
             />
           </label>
           <label>
-            Topics
+            Research topic
             <input
               type="search"
               name="topic"
@@ -160,43 +157,70 @@ export default function PaperIndex() {
               aria-describedby="paper-search-hint"
             />
           </label>
-          <button type="submit">Search</button>
         </div>
         <p id="paper-search-hint">
-          Search titles, author names, and research topics. Filled fields are combined.
+          Paper title searches title text; Research topic searches topic names. All filled fields
+          must match. Select Search to apply your changes.
         </p>
-      </form>
-      <fieldset className="paper-filters">
-        <legend>Filter papers</legend>
-        <UniversityFilter
-          universities={universities}
-          value={query.institution}
-          failed={universityError}
-          onChange={(institution) =>
-            setQuery((previous) => ({ ...previous, institution, page: 1 }))
-          }
-        />
-        <label>
-          Publication month
-          <input
-            type="month"
-            name="month"
-            value={query.month}
-            onChange={changeFilter}
-            placeholder="YYYY-MM"
+        <fieldset className="paper-filters">
+          <legend>Filter papers</legend>
+          <UniversityFilter
+            universities={universities}
+            value={search.institution}
+            failed={universityError}
+            onChange={(institution) => setSearch((previous) => ({ ...previous, institution }))}
           />
-        </label>
-        <label>
-          Sort by citations
-          <select name="sort" value={query.sort} onChange={changeFilter}>
-            <option value="citations_desc">Most cited</option>
-            <option value="citations_asc">Least cited</option>
-          </select>
-        </label>
-        <button type="button" onClick={resetFilters}>
-          Reset
-        </button>
-      </fieldset>
+          <label>
+            Publication month
+            <input
+              type="month"
+              name="month"
+              value={search.month}
+              onChange={changeFilter}
+              placeholder="YYYY-MM"
+            />
+          </label>
+          <label>
+            Sort by citations
+            <select name="sort" value={search.sort} onChange={changeFilter}>
+              <option value="citations_desc">Most cited</option>
+              <option value="citations_asc">Least cited</option>
+            </select>
+          </label>
+        </fieldset>
+        <div className="paper-search-actions">
+          <button type="submit">Search</button>
+          <button type="button" onClick={resetFilters}>
+            Clear all
+          </button>
+        </div>
+        {dirty && <p role="status">Changes not applied. Select Search to update results.</p>}
+      </form>
+
+      <section className="applied-paper-filters" aria-label="Applied search conditions">
+        <h2>Applied search</h2>
+        {appliedFilters.length ? (
+          <ul>
+            {appliedFilters.map(([key, label, value]) => (
+              <li key={key}>
+                <span>
+                  {label}: {value}
+                </span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${label.toLowerCase()} filter`}
+                  onClick={() => removeFilter(key)}
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>All papers in the index.</p>
+        )}
+        <p>Order: {query.sort === "citations_asc" ? "Least cited first" : "Most cited first"}.</p>
+      </section>
 
       <section aria-label="Paper results" aria-busy={loading}>
         {loading && <p role="status">Loading papers…</p>}
@@ -215,11 +239,15 @@ export default function PaperIndex() {
       </section>
 
       <nav className="paper-pagination" aria-label="Paper pages">
-        <button type="button" onClick={() => changePage(-1)} disabled={loading || query.page === 1}>
+        <button
+          type="button"
+          onClick={() => changePage(-1)}
+          disabled={loading || dirty || query.page === 1}
+        >
           Previous
         </button>
         <span aria-live="polite">Page {query.page}</span>
-        <button type="button" onClick={() => changePage(1)} disabled={!data?.hasNext}>
+        <button type="button" onClick={() => changePage(1)} disabled={dirty || !data?.hasNext}>
           Next
         </button>
       </nav>
