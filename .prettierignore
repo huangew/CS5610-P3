@@ -6,3 +6,5 @@
 .railway/
 Doc/
 frontend/public/fonts/
+# Preserve generated Lighthouse reports in their original format.
+docs/accessibility-2026-12-09/lighthouse/

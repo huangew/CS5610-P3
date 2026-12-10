@@ -1,0 +1,1435 @@
+[
+  {
+    "name": "SVG text contrast 1280",
+    "count": 107,
+    "minimum": 16.59829552964706,
+    "nodes": [
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "130.9K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "261.7K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "392.6K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "523.4K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Citations per paper · ordered bands",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "2–5",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "6–10",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "11–25",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "26–100",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "101–500",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "501+",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "27.2K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "54.3K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "81.5K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "108.7K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jan",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Feb",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mar",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Apr",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "May",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jun",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jul",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Aug",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Sep",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Oct",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Nov",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "692.5K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mean citations per paper",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "United States only",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0.67",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Canada only",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0.65",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "U.S.–Canada collaboration",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1.44",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1.44",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "27.2K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "54.3K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "81.5K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "108.7K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jan",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Feb",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mar",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Apr",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "May",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jun",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jul",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Aug",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Sep",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Oct",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Nov",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jan",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Feb",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mar",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Apr",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "May",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jun",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jul",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Aug",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Sep",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Oct",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Nov",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Artificial Intelligence in Healthcare and EducationArtificial Intelligence in Heal…",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Astro and Planetary ScienceAstro and Planetary Science",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Dementia and Cognitive Impairment ResearchDementia and Cognitive Impairme…",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Innovations in Medical EducationInnovations in Medical Education",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Ethics and Social Impacts of AIEthics and Social Impacts of AI",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Artificial Intelligence in EducationArtificial Intelligence in Educ…",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Papers per topic / month",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "530",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0.4",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0.8",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1.3",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1.7",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mean citations per paper",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Indexed papers per university",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "8.5K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "17K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "25.4K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "33.9K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "2",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "3",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "25%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "50%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "75%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "100%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Cumulative share of citations",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Cumulative share of papers · least cited first",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "25%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "50%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "75%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "100%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      }
+    ]
+  },
+  {
+    "name": "Account menu text 1280",
+    "nodes": [
+      {
+        "text": "My Topics",
+        "foreground": "rgb(123, 41, 35)",
+        "background": "rgb(255, 254, 251)",
+        "focusBackground": "rgb(243, 239, 232)",
+        "ratio": 8.390949054132005
+      },
+      {
+        "text": "Saved papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "focusBackground": "rgba(0, 0, 0, 0)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Settings",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "focusBackground": "rgba(0, 0, 0, 0)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Sign out",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "focusBackground": "rgba(0, 0, 0, 0)",
+        "ratio": 16.59829552964706
+      }
+    ]
+  },
+  {
+    "name": "University suggestions 1280",
+    "nodes": [
+      {
+        "text": "Harvard University (US)",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(240, 236, 229)",
+        "ratio": 14.217117496756027
+      },
+      {
+        "text": "1 university found.",
+        "foreground": "rgb(98, 88, 79)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 6.876111027694985
+      }
+    ]
+  },
+  {
+    "name": "SVG text contrast 390",
+    "count": 107,
+    "minimum": 16.59829552964706,
+    "nodes": [
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "130.9K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "261.7K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "392.6K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "523.4K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Citations per paper · ordered bands",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "2–5",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "6–10",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "11–25",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "26–100",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "101–500",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "501+",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "27.2K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "54.3K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "81.5K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "108.7K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jan",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Feb",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mar",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Apr",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "May",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jun",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jul",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Aug",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Sep",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Oct",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Nov",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "692.5K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mean citations per paper",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "United States only",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0.67",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Canada only",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0.65",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "U.S.–Canada collaboration",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1.44",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1.44",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "27.2K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "54.3K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "81.5K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "108.7K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jan",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Feb",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mar",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Apr",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "May",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jun",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jul",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Aug",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Sep",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Oct",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Nov",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jan",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Feb",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mar",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Apr",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "May",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jun",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Jul",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Aug",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Sep",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Oct",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Nov",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Artificial Intelligence in Healthcare and EducationArtificial Intelligence in Heal…",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Astro and Planetary ScienceAstro and Planetary Science",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Dementia and Cognitive Impairment ResearchDementia and Cognitive Impairme…",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Innovations in Medical EducationInnovations in Medical Education",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Ethics and Social Impacts of AIEthics and Social Impacts of AI",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Artificial Intelligence in EducationArtificial Intelligence in Educ…",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Papers per topic / month",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "530",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0.4",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0.8",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1.3",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1.7",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Mean citations per paper",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Indexed papers per university",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "8.5K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "17K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "25.4K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "33.9K",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "1",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "2",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "3",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "25%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "50%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "75%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "100%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Cumulative share of citations",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Cumulative share of papers · least cited first",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "0%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "25%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "50%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "75%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "100%",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 16.59829552964706
+      }
+    ]
+  },
+  {
+    "name": "Account menu text 390",
+    "nodes": [
+      {
+        "text": "My Topics",
+        "foreground": "rgb(123, 41, 35)",
+        "background": "rgb(255, 254, 251)",
+        "focusBackground": "rgb(243, 239, 232)",
+        "ratio": 8.390949054132005
+      },
+      {
+        "text": "Saved papers",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "focusBackground": "rgba(0, 0, 0, 0)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Settings",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "focusBackground": "rgba(0, 0, 0, 0)",
+        "ratio": 16.59829552964706
+      },
+      {
+        "text": "Sign out",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(255, 254, 251)",
+        "focusBackground": "rgba(0, 0, 0, 0)",
+        "ratio": 16.59829552964706
+      }
+    ]
+  },
+  {
+    "name": "University suggestions 390",
+    "nodes": [
+      {
+        "text": "Harvard University (US)",
+        "foreground": "rgb(33, 29, 25)",
+        "background": "rgb(240, 236, 229)",
+        "ratio": 14.217117496756027
+      },
+      {
+        "text": "1 university found.",
+        "foreground": "rgb(98, 88, 79)",
+        "background": "rgb(255, 254, 251)",
+        "ratio": 6.876111027694985
+      }
+    ]
+  },
+  {
+    "name": "Chart category colors against paper",
+    "palette": [
+      {
+        "hex": "#7b2923",
+        "background": "#fffefb",
+        "ratio": 9.53534967039055
+      },
+      {
+        "hex": "#a98759",
+        "background": "#fffefb",
+        "ratio": 3.3066920713337717
+      },
+      {
+        "hex": "#586f7c",
+        "background": "#fffefb",
+        "ratio": 5.231900476157991
+      },
+      {
+        "hex": "#6b7151",
+        "background": "#fffefb",
+        "ratio": 5.0710165694660825
+      },
+      {
+        "hex": "#a78286",
+        "background": "#fffefb",
+        "ratio": 3.368995904246354
+      },
+      {
+        "hex": "#8b8176",
+        "background": "#fffefb",
+        "ratio": 3.786115302539968
+      }
+    ]
+  }
+]

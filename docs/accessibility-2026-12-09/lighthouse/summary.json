@@ -1,0 +1,302 @@
+[
+  {
+    "key": "guest-home-desktop",
+    "path": "/",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "performance": 57,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:04:00.919Z"
+  },
+  {
+    "key": "guest-papers-desktop",
+    "path": "/papers",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "performance": 56,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:04:08.589Z"
+  },
+  {
+    "key": "guest-analysis-desktop",
+    "path": "/analysis",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "performance": 67,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:04:17.271Z"
+  },
+  {
+    "key": "guest-rankings-desktop",
+    "path": "/rankings",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "performance": 73,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:04:26.578Z"
+  },
+  {
+    "key": "guest-saved-papers-desktop",
+    "path": "/saved-papers",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:04:35.626Z"
+  },
+  {
+    "key": "guest-my-topics-desktop",
+    "path": "/my-topics",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:04:43.480Z"
+  },
+  {
+    "key": "guest-settings-desktop",
+    "path": "/settings",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:04:51.707Z"
+  },
+  {
+    "key": "guest-home-mobile",
+    "path": "/",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:05:00.159Z"
+  },
+  {
+    "key": "guest-papers-mobile",
+    "path": "/papers",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:05:08.635Z"
+  },
+  {
+    "key": "guest-analysis-mobile",
+    "path": "/analysis",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:05:17.180Z"
+  },
+  {
+    "key": "guest-rankings-mobile",
+    "path": "/rankings",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:05:26.810Z"
+  },
+  {
+    "key": "guest-saved-papers-mobile",
+    "path": "/saved-papers",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:05:35.679Z"
+  },
+  {
+    "key": "guest-my-topics-mobile",
+    "path": "/my-topics",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:05:43.819Z"
+  },
+  {
+    "key": "guest-settings-mobile",
+    "path": "/settings",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:05:51.919Z"
+  },
+  {
+    "key": "signed-in-saved-papers-desktop",
+    "path": "/saved-papers",
+    "signedIn": true,
+    "mobile": false,
+    "scores": {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:06:01.625Z"
+  },
+  {
+    "key": "signed-in-my-topics-desktop",
+    "path": "/my-topics",
+    "signedIn": true,
+    "mobile": false,
+    "scores": {
+      "performance": 67,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:06:09.025Z"
+  },
+  {
+    "key": "signed-in-settings-desktop",
+    "path": "/settings",
+    "signedIn": true,
+    "mobile": false,
+    "scores": {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:06:19.546Z"
+  },
+  {
+    "key": "signed-in-saved-papers-mobile",
+    "path": "/saved-papers",
+    "signedIn": true,
+    "mobile": true,
+    "scores": {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:06:27.990Z"
+  },
+  {
+    "key": "signed-in-my-topics-mobile",
+    "path": "/my-topics",
+    "signedIn": true,
+    "mobile": true,
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:06:36.376Z"
+  },
+  {
+    "key": "signed-in-settings-mobile",
+    "path": "/settings",
+    "signedIn": true,
+    "mobile": true,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 90
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-10T05:06:46.675Z"
+  }
+]

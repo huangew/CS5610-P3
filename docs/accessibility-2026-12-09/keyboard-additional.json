@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Account menu all four targets fit viewport 1280",
+    "status": "passed",
+    "targets": [
+      {
+        "name": "My Topics",
+        "left": 915.203125,
+        "right": 1089.203125,
+        "top": 82.390625,
+        "bottom": 118.765625,
+        "inside": true
+      },
+      {
+        "name": "Saved papers",
+        "left": 915.203125,
+        "right": 1089.203125,
+        "top": 118.765625,
+        "bottom": 155.140625,
+        "inside": true
+      },
+      {
+        "name": "Settings",
+        "left": 915.203125,
+        "right": 1089.203125,
+        "top": 165.734375,
+        "bottom": 202.109375,
+        "inside": true
+      },
+      {
+        "name": "Sign out",
+        "left": 915.203125,
+        "right": 1089.203125,
+        "top": 202.109375,
+        "bottom": 238.484375,
+        "inside": true
+      }
+    ]
+  },
+  {
+    "name": "All 10 data tables open, scroll and close by keyboard 1280",
+    "status": "passed",
+    "tables": 10
+  },
+  {
+    "name": "Ranking table scroll and visible text styles 1280",
+    "status": "passed",
+    "left": 0,
+    "width": 900,
+    "total": 900,
+    "colors": ["rgb(33, 29, 25)", "rgb(98, 88, 79)", "rgb(123, 41, 35)"],
+    "paper": "#fffefb"
+  },
+  {
+    "name": "Account menu all four targets fit viewport 390",
+    "status": "passed",
+    "targets": [
+      {
+        "name": "My Topics",
+        "left": 191.609375,
+        "right": 365.609375,
+        "top": 121.390625,
+        "bottom": 157.765625,
+        "inside": true
+      },
+      {
+        "name": "Saved papers",
+        "left": 191.609375,
+        "right": 365.609375,
+        "top": 157.765625,
+        "bottom": 194.140625,
+        "inside": true
+      },
+      {
+        "name": "Settings",
+        "left": 191.609375,
+        "right": 365.609375,
+        "top": 204.734375,
+        "bottom": 241.109375,
+        "inside": true
+      },
+      {
+        "name": "Sign out",
+        "left": 191.609375,
+        "right": 365.609375,
+        "top": 241.109375,
+        "bottom": 277.484375,
+        "inside": true
+      }
+    ]
+  },
+  {
+    "name": "All 10 data tables open, scroll and close by keyboard 390",
+    "status": "passed",
+    "tables": 10
+  },
+  {
+    "name": "Ranking table scroll and visible text styles 390",
+    "status": "passed",
+    "left": 201,
+    "width": 343,
+    "total": 544,
+    "colors": ["rgb(33, 29, 25)", "rgb(98, 88, 79)", "rgb(123, 41, 35)"],
+    "paper": "#fffefb"
+  }
+]
