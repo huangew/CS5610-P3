@@ -42,7 +42,7 @@ export default function PaperSaveButton({ paper, saved, loading, unavailable, on
         className="paper-save-button"
         onClick={() => void save()}
         disabled={saved || pending || loading || checking || unavailable}
-        aria-label={`${saved ? "Already saved" : "Save paper"}: ${paper.title}`}
+        aria-label={`${label}: ${paper.title}`}
         title={
           saved
             ? "In your reading list. Manage notes in Saved papers."

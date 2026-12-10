@@ -121,7 +121,7 @@ export default function UniversityFilter({ universities, value, onChange, failed
             aria-label="Clear university filter"
             onClick={() => choose("")}
           >
-            ×
+            <span aria-hidden="true">×</span>
           </button>
         )}
       </div>

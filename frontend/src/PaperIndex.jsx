@@ -211,7 +211,7 @@ export default function PaperIndex() {
                   aria-label={`Remove ${label.toLowerCase()} filter`}
                   onClick={() => removeFilter(key)}
                 >
-                  ×
+                  <span aria-hidden="true">×</span>
                 </button>
               </li>
             ))}
