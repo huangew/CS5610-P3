@@ -5,7 +5,8 @@
 .followed-topic-entry h3 {
   margin-bottom: 0.2rem;
 }
-.topic-check-time {
+.topic-check-time,
+.topic-review-hint {
   color: var(--muted-ink);
   font-size: var(--font-small);
 }

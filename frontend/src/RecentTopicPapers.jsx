@@ -57,8 +57,9 @@ export default function RecentTopicPapers({
         </select>
       </label>
       <p>
-        Newest publication date first. “Last checked” records when you marked a topic as checked; it
-        is not a publication date or a first-import time.
+        Newest publication date first. These are recent publications for the selected followed
+        topics, not a list of unread papers. "Last reviewed" records your topic review, not when a
+        paper was published or added to the index.
       </p>
       <div aria-busy={!current}>
         {!current && <p role="status">Loading recent papers…</p>}

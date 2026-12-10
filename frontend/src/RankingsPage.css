@@ -28,6 +28,18 @@
   font-size: var(--font-small);
 }
 
+.ranking-context {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  background: #f4f0e9;
+  font-size: var(--font-small);
+}
+
+.ranking-context p {
+  margin: 0.35rem 0;
+}
+
 .ranking-range {
   text-align: center;
 }

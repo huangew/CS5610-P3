@@ -1,12 +1,13 @@
 import PropTypes from "prop-types";
 import { followedTopicEntry } from "./propTypes.js";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useReader } from "./ReaderContext.js";
 import { shortTopicId, topicRequest } from "./topicRequest.js";
 import "./FollowedTopicEntry.css";
 
 export default function FollowedTopicEntry({ item, onChange, onRemove, onReload, onBrowse }) {
   const { sessionExpired } = useReader();
+  const reviewHintId = useId();
   const [note, setNote] = useState(item.note);
   const [pending, setPending] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -52,10 +53,17 @@ export default function FollowedTopicEntry({ item, onChange, onRemove, onReload,
         </button>
       </div>
       <p className="topic-check-time">
-        {item.topicId.split("/").at(-1)} · Last checked:{" "}
-        {item.lastCheckedAt
-          ? new Date(item.lastCheckedAt).toLocaleString("en-US")
-          : "Not yet checked"}
+        Last reviewed:{" "}
+        {item.lastCheckedAt ? (
+          <time dateTime={item.lastCheckedAt}>
+            {new Date(item.lastCheckedAt).toLocaleString("en-US")}
+          </time>
+        ) : (
+          "Not yet reviewed"
+        )}
+      </p>
+      <p className="topic-review-hint" id={reviewHintId}>
+        Records when you reviewed this topic's feed. It does not mark individual papers as read.
       </p>
       <form
         onSubmit={(event) => {
@@ -77,8 +85,13 @@ export default function FollowedTopicEntry({ item, onChange, onRemove, onReload,
           <button type="submit" disabled={pending || note === item.note}>
             Save note
           </button>
-          <button type="button" disabled={pending} onClick={() => void mutate("check")}>
-            Mark as checked
+          <button
+            type="button"
+            disabled={pending}
+            aria-describedby={reviewHintId}
+            onClick={() => void mutate("check")}
+          >
+            Mark topic as reviewed
           </button>
           <button type="button" disabled={pending} onClick={() => setConfirm(true)}>
             Unfollow

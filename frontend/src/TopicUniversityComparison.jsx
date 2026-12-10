@@ -36,6 +36,7 @@ export default function TopicUniversityComparison({
   const topicName = followedTopics.find((item) => item.topicId === topic)?.name;
   const highestCount = rows?.length ? Math.max(...rows.map((row) => row.papers)) : 0;
   const leaders = rows?.filter((row) => row.papers === highestCount) ?? [];
+  const snapshotAvailable = Number.isFinite(Date.parse(current?.data?.calculatedAt));
   return (
     <section className="topic-university-comparison" aria-labelledby="topic-universities-heading">
       <h2 id="topic-universities-heading" tabIndex={-1}>
@@ -69,10 +70,24 @@ export default function TopicUniversityComparison({
         </label>
       </div>
       <p>
-        Each paper counts once per university. Collaborative papers can count towards multiple
-        universities. Comparisons use primary topics and refresh every seven days from the stored
-        index.
+        Counts include only the selected main research topic and publication month. Each paper
+        counts once for each affiliated university, so a collaborative paper can count towards
+        several universities. Counts show publication activity in this index, not research quality.
       </p>
+      {current?.data && (
+        <p className="topic-comparison-date">
+          Source: <a href="https://openalex.org/">OpenAlex</a>. Comparison snapshot calculated:{" "}
+          {snapshotAvailable ? (
+            <time dateTime={current.data.calculatedAt}>
+              {new Date(current.data.calculatedAt).toLocaleString("en-US")}
+            </time>
+          ) : (
+            "Not available"
+          )}
+          . Snapshots are recalculated every seven days from stored papers. For all topics and
+          months, see <a href="/rankings">Research rankings</a>.
+        </p>
+      )}
       {!month ? (
         <p role="status">Choose a publication month.</p>
       ) : !current ? (
@@ -146,11 +161,6 @@ export default function TopicUniversityComparison({
         </>
       ) : (
         <p role="status">No university papers match this topic and month.</p>
-      )}
-      {current?.data && (
-        <p className="topic-comparison-date">
-          Snapshot: {new Date(current.data.calculatedAt).toLocaleString("en-US")}
-        </p>
       )}
     </section>
   );

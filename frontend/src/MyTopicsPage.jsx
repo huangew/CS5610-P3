@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReader } from "./ReaderContext.js";
 import { topicRequest } from "./topicRequest.js";
 import TopicSearch from "./TopicSearch.jsx";
@@ -14,6 +14,7 @@ export default function MyTopicsPage() {
   const [attempt, setAttempt] = useState(0);
   const [notice, setNotice] = useState("");
   const [views, setViews] = useState({ recent: "", comparison: "" });
+  const initialSection = useRef(window.location.hash.slice(1));
   useEffect(() => {
     if (!userId) return;
     const controller = new AbortController();
@@ -30,6 +31,24 @@ export default function MyTopicsPage() {
   }, [userId, attempt, sessionExpired]);
   const current = result?.owner === userId ? result : null;
   const items = current?.data?.followedTopics;
+  useEffect(() => {
+    if (!items || !initialSection.current) return;
+    const section = initialSection.current;
+    if (
+      !["followed-topics-heading", "recent-topics-heading", "topic-universities-heading"].includes(
+        section,
+      )
+    )
+      return;
+    const frame = requestAnimationFrame(() => {
+      const heading = document.getElementById(section);
+      if (!heading) return;
+      heading.focus();
+      heading.scrollIntoView({ block: "start" });
+      initialSection.current = "";
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [items]);
   function reload() {
     setResult(null);
     setAttempt((value) => value + 1);
@@ -92,9 +111,8 @@ export default function MyTopicsPage() {
       ) : (
         <>
           <p>
-            Follow primary research topics in the PaperPulse index. Topic membership and comparisons
-            use <em>primaryTopic</em>, consistent with Analysis and Rankings; secondary tags are
-            excluded.
+            Follow research topics in the PaperPulse index. Papers in this feed and comparison are
+            grouped by their main research topic. Additional topic tags are excluded.
           </p>
           {!current && <p role="status">Loading followed topics…</p>}
           {current?.error && (

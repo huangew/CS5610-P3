@@ -116,6 +116,12 @@ export default function RankingsPage() {
   const currentPage = Math.min(page, pageCount);
   const shown = rows.slice((currentPage - 1) * pageSize, currentPage * pageSize);
   const scoreLabel = meanRanking ? "Mean citations" : metric === "papers" ? "Papers" : "Citations";
+  const metricLabel = meanRanking
+    ? "Mean citations per paper"
+    : metric === "papers"
+      ? "Paper count"
+      : "Total recorded citations";
+  const snapshotAvailable = Number.isFinite(Date.parse(data?.calculatedAt));
 
   return (
     <article className="rankings-page">
@@ -182,6 +188,37 @@ export default function RankingsPage() {
             </div>
           )}
         </div>
+        <aside className="ranking-context" aria-label="Ranking scope and method">
+          <p>
+            <strong>Ranked by:</strong> {metricLabel}, highest first.
+          </p>
+          <p>
+            <strong>Scope:</strong> 2026 papers in PaperPulse's U.S. and Canadian university index,
+            across all topics and publication months. This is not a worldwide university ranking.
+          </p>
+          <p>
+            <strong>Source:</strong> <a href="https://openalex.org/">OpenAlex</a>.{" "}
+            <strong>Ranking snapshot calculated:</strong>{" "}
+            {snapshotAvailable ? (
+              <time dateTime={data.calculatedAt}>
+                {new Date(data.calculatedAt).toLocaleString("en-US")}
+              </time>
+            ) : (
+              "Not available"
+            )}
+            . Snapshots are recalculated every seven days from stored papers.
+          </p>
+          <p>
+            Paper counts show publication activity in this index. Citation counts are cumulative,
+            not limited to citations received in 2026. Neither measure establishes research quality.
+          </p>
+          {board === "universities" && (
+            <p>
+              For a specific topic and month, use{" "}
+              <a href="/my-topics#topic-universities-heading">Compare universities in My Topics</a>.
+            </p>
+          )}
+        </aside>
         <p className="ranking-note">{config.note}</p>
         {meanRanking && (
           <p className="ranking-note">
