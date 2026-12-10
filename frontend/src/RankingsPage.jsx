@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 import PaperDetails from "./PaperDetails.jsx";
 import { loadRankings, readRankings } from "./rankingsCache.js";
+import { loadUniversityRankings, readUniversityRankings } from "./universityRankingsCache.js";
 import "./RankingsPage.css";
 
 const boards = [
@@ -70,6 +71,24 @@ export default function RankingsPage() {
   const [metric, setMetric] = useState("citations");
   const [page, setPage] = useState(1);
   const [selectedPaper, setSelectedPaper] = useState(null);
+  const [country, setCountry] = useState("");
+  const [universityResult, setUniversityResult] = useState(null);
+
+  useEffect(() => {
+    if (board !== "universities") return;
+    let active = true;
+    loadUniversityRankings(country)
+      .then((data) => {
+        if (active) setUniversityResult({ country, data });
+      })
+      .catch(() => {
+        if (active)
+          setUniversityResult({ country, data: readUniversityRankings(country), error: true });
+      });
+    return () => {
+      active = false;
+    };
+  }, [board, country, attempt]);
 
   useEffect(() => {
     let active = true;
@@ -111,7 +130,19 @@ export default function RankingsPage() {
     : metric === "papers"
       ? "byPapers"
       : "byCitations";
-  const rows = (data ? (board === "papers" ? data.papers : data[board][boardKey]) : []) ?? [];
+  const universityData =
+    universityResult?.country === country ? universityResult.data : readUniversityRankings(country);
+  const rankingData = board === "universities" ? universityData : data;
+  const rankingFailed =
+    board === "universities"
+      ? universityResult?.country === country && universityResult.error
+      : failed;
+  const rows =
+    (board === "universities"
+      ? universityData?.[boardKey]
+      : board === "papers"
+        ? data?.papers
+        : data?.[board]?.[boardKey]) ?? [];
   const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
   const currentPage = Math.min(page, pageCount);
   const shown = rows.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -121,7 +152,9 @@ export default function RankingsPage() {
     : metric === "papers"
       ? "Paper count"
       : "Total recorded citations";
-  const snapshotAvailable = Number.isFinite(Date.parse(data?.calculatedAt));
+  const snapshotAvailable = Number.isFinite(Date.parse(rankingData?.calculatedAt));
+  const countryLabel =
+    country === "US" ? "United States" : country === "CA" ? "Canada" : "All countries";
 
   return (
     <article className="rankings-page">
@@ -134,9 +167,9 @@ export default function RankingsPage() {
         These rankings describe the stored 2026 corpus, rather than worldwide or career-long
         performance.
       </p>
-      {failed && (
+      {rankingFailed && (
         <p role="status">
-          {data
+          {rankingData
             ? "Showing the last available rankings. An updated snapshot is temporarily unavailable."
             : "Rankings are temporarily unavailable."}{" "}
           <button type="button" onClick={() => setAttempt((value) => value + 1)}>
@@ -144,7 +177,7 @@ export default function RankingsPage() {
           </button>
         </p>
       )}
-      {!data && !failed && <p role="status">Preparing the ranking snapshot…</p>}
+      {!rankingData && !rankingFailed && <p role="status">Preparing the ranking snapshot…</p>}
       <div className="rankings-tabs" role="tablist" aria-label="Ranking categories">
         {boards.map((entry, index) => (
           <button
@@ -188,20 +221,42 @@ export default function RankingsPage() {
             </div>
           )}
         </div>
+        {board === "universities" && (
+          <fieldset className="ranking-university-filters">
+            <legend>University filters</legend>
+            <label htmlFor="ranking-country">
+              University country
+              <select
+                id="ranking-country"
+                value={country}
+                onChange={(event) => {
+                  setCountry(event.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="">All countries</option>
+                <option value="US">United States</option>
+                <option value="CA">Canada</option>
+              </select>
+            </label>
+          </fieldset>
+        )}
         <aside className="ranking-context" aria-label="Ranking scope and method">
           <p>
             <strong>Ranked by:</strong> {metricLabel}, highest first.
           </p>
           <p>
             <strong>Scope:</strong> 2026 papers in PaperPulse's U.S. and Canadian university index,
-            across all topics and publication months. This is not a worldwide university ranking.
+            across all topics and publication months.{" "}
+            {board === "universities" && <>University country: {countryLabel}. </>}
+            This is not a worldwide university ranking.
           </p>
           <p>
             <strong>Source:</strong> <a href="https://openalex.org/">OpenAlex</a>.{" "}
             <strong>Ranking snapshot calculated:</strong>{" "}
             {snapshotAvailable ? (
-              <time dateTime={data.calculatedAt}>
-                {new Date(data.calculatedAt).toLocaleString("en-US")}
+              <time dateTime={rankingData.calculatedAt}>
+                {new Date(rankingData.calculatedAt).toLocaleString("en-US")}
               </time>
             ) : (
               "Not available"
@@ -227,7 +282,7 @@ export default function RankingsPage() {
             produce a high mean. Ranks use unrounded means.
           </p>
         )}
-        {data && (
+        {rankingData && (
           <>
             <div
               className="ranking-table-scroll"
@@ -241,6 +296,7 @@ export default function RankingsPage() {
                 <caption>
                   {board === "papers" ? "Papers" : config.label} ranked by{" "}
                   {scoreLabel.toLowerCase()} · Top {rows.length} entries
+                  {board === "universities" && ` · ${countryLabel}`}
                 </caption>
                 <thead>
                   <tr>
@@ -345,9 +401,10 @@ export default function RankingsPage() {
       <section className="rankings-methods" aria-labelledby="rankings-methods-heading">
         <h2 id="rankings-methods-heading">How to read these rankings</h2>
         <p>
-          Each list contains up to 100 entries selected from the entire indexed corpus before
-          pagination. Equal scores receive the same rank (1, 1, 3); OpenAlex IDs provide a stable
-          order within ties. A tie may extend beyond the displayed cutoff.
+          Each list contains up to 100 entries. University filters are applied to the complete data
+          before ranking and selecting the top 100, not just to the displayed rows. Equal scores
+          receive the same rank (1, 1, 3); OpenAlex IDs provide a stable order within ties. A tie
+          may extend beyond the displayed cutoff.
         </p>
         <p>
           University and author totals give full credit for each affiliated or co-authored paper.

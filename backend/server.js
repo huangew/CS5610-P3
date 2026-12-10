@@ -12,6 +12,10 @@ import { createSavedPaperRouter, ensureSavedPaperIndexes } from "./saved-papers.
 
 import { createTopicCaches, createTopicRouter } from "./topics.js";
 import { createFollowedTopicRouter, ensureFollowedTopicIndexes } from "./followed-topics.js";
+import {
+  createUniversityRankingsCache,
+  createUniversityRankingsRouter,
+} from "./university-rankings.js";
 
 const envFile = new URL("../.env", import.meta.url);
 if (existsSync(envFile)) {
@@ -44,6 +48,11 @@ const papers = app.locals.db.collection("papers");
 const summaryCache = createDatasetSummaryCache(papers, app.locals.db.collection("appCache"));
 const analysisCache = createAnalysisCache(papers, app.locals.db.collection("appCache"));
 const rankingsCache = createRankingsCache(papers, app.locals.db.collection("appCache"));
+const universityRankingsCache = createUniversityRankingsCache(
+  papers,
+  app.locals.db.collection("appCache"),
+);
+app.use("/api/rankings/universities", createUniversityRankingsRouter(universityRankingsCache));
 const topicCaches = createTopicCaches(papers, app.locals.db.collection("appCache"));
 app.use("/api/topics", createTopicRouter(topicCaches));
 app.use("/api/papers", createPaperRouter(papers, summaryCache));
@@ -128,6 +137,7 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
     summaryCache.stop();
     analysisCache.stop();
     rankingsCache.stop();
+    universityRankingsCache.stop();
     server.close(() => client.close());
   });
 }
