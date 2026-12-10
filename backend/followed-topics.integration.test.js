@@ -122,8 +122,15 @@ test(
             assert.equal((await api("", { method: "POST", body })).status, 400);
           const directory = await calculateTopicDirectory(papers);
           assert.deepEqual(directory.topics.map((row) => row.id).sort(), [id("T1"), id("T2")]);
+          const machine = directory.topics.find((row) => row.id === id("T1"));
+          assert.equal(machine.count, 44);
+          assert.deepEqual(machine.examples, [
+            { openAlexId: id("W43"), title: "Research 43" },
+            { openAlexId: id("W44"), title: "Research 44" },
+          ]);
           const search = await request("topics?q=machine");
           assert.equal(search.body.topics.length, 1);
+          assert.deepEqual(search.body.topics[0].examples, machine.examples);
           assert.match(search.cache, /^public/);
           assert.equal((await request("topics?q=a&q=b")).status, 400);
         },

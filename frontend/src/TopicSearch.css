@@ -12,7 +12,7 @@
   padding: 0;
   list-style: none;
 }
-.topic-search-results li {
+.topic-search-results > li {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -26,4 +26,24 @@
 }
 .topic-search-results button {
   flex-shrink: 0;
+}
+
+.topic-result-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.topic-example-label,
+.topic-example-papers {
+  margin: 0.3rem 0 0;
+  color: var(--muted-ink);
+  font-size: var(--font-small);
+}
+
+.topic-example-papers {
+  padding-left: 1.2rem;
+}
+
+.topic-example-papers li + li {
+  margin-top: 0.2rem;
 }

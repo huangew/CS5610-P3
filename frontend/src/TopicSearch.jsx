@@ -97,12 +97,31 @@ export default function TopicSearch({ followedTopics, onFollow }) {
               const saved = followedTopics.some((item) => item.topicId === topic.id);
               return (
                 <li key={topic.id}>
-                  <span>
-                    {topic.name}{" "}
-                    <small>
-                      ({topic.id.split("/").at(-1)} · {topic.count.toLocaleString("en")} papers)
-                    </small>
-                  </span>
+                  <div className="topic-result-copy">
+                    <span>
+                      {topic.name}{" "}
+                      <small>
+                        ({topic.id.split("/").at(-1)} · {topic.count.toLocaleString("en")} papers)
+                      </small>
+                    </span>
+                    {topic.examples?.length > 0 ? (
+                      <>
+                        <p className="topic-example-label">Example papers in this topic:</p>
+                        <ul
+                          className="topic-example-papers"
+                          aria-label={`Example papers for ${topic.name}`}
+                        >
+                          {topic.examples.map((paper) => (
+                            <li key={paper.openAlexId}>{paper.title}</li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : (
+                      <p className="topic-example-label">
+                        No example papers available in this index.
+                      </p>
+                    )}
+                  </div>
                   <button
                     type="button"
                     disabled={saved || Boolean(pending)}

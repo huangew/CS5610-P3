@@ -13,15 +13,37 @@ export async function calculateTopicDirectory(papers) {
             _id: "$primaryTopic.id",
             name: { $max: "$primaryTopic.name" },
             count: { $sum: 1 },
+            examples: {
+              $topN: {
+                n: 2,
+                sortBy: { publicationDate: -1, openAlexId: 1 },
+                output: { openAlexId: "$openAlexId", title: "$title" },
+              },
+            },
           },
         },
-        { $project: { _id: 0, id: "$_id", name: { $ifNull: ["$name", "$_id"] }, count: 1 } },
+        {
+          $project: {
+            _id: 0,
+            id: "$_id",
+            name: { $ifNull: ["$name", "$_id"] },
+            count: 1,
+            examples: 1,
+          },
+        },
         { $sort: { name: 1, id: 1 } },
       ],
       { maxTimeMS: 30000, allowDiskUse: true },
     )
     .toArray();
-  return { topics };
+  return {
+    topics: topics.map((topic) => ({
+      ...topic,
+      examples: (topic.examples ?? []).filter(
+        (paper) => typeof paper.title === "string" && paper.title.trim(),
+      ),
+    })),
+  };
 }
 
 export async function calculateTopicUniversities(papers, id, month) {
@@ -53,7 +75,7 @@ export function universityCacheKey(id, month) {
 
 export function createTopicCaches(papers, snapshots) {
   const directory = createWeeklyCache(snapshots, {
-    id: "topic-directory-v1",
+    id: "topic-directory-v2",
     calculate: () => calculateTopicDirectory(papers),
     label: "Topic directory",
   });
