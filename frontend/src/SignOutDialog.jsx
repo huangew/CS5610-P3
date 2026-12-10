@@ -12,12 +12,17 @@ export default function SignOutDialog({ onCancel, onSignedOut }) {
 
   useLayoutEffect(() => {
     const element = dialog.current;
+    const returnFocus = document.querySelector(".account-trigger");
     const previousOverflow = document.body.style.overflow;
     element.showModal();
     document.body.style.overflow = "hidden";
     return () => {
       element.close();
       document.body.style.overflow = previousOverflow;
+      requestAnimationFrame(() => {
+        if (returnFocus?.isConnected) returnFocus.focus();
+        else document.querySelector(".account-login")?.focus();
+      });
     };
   }, []);
 
