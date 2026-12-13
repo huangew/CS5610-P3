@@ -23,7 +23,7 @@ export default function AccountMenu({ loginOpen, onRequestSignOut }) {
   const panel = useRef(null);
   const panelId = useId();
   const path = window.location.pathname.replace(/\/$/, "");
-  const accountPage = ["/my-topics", "/saved-papers", "/settings"].includes(path);
+  const accountPage = path === "/settings";
 
   useEffect(() => {
     if (checking) return;
@@ -102,21 +102,11 @@ export default function AccountMenu({ loginOpen, onRequestSignOut }) {
           }
         }}
       >
-        Account
+        Account <span aria-hidden="true">▾</span>
       </button>
       <div className="account-dropdown" id={panelId} ref={panel} hidden={!open}>
         <ul aria-label="Account navigation">
           <li>
-            <a href="/my-topics" aria-current={path === "/my-topics" ? "page" : undefined}>
-              My Topics
-            </a>
-          </li>
-          <li>
-            <a href="/saved-papers" aria-current={path === "/saved-papers" ? "page" : undefined}>
-              Saved papers
-            </a>
-          </li>
-          <li className="account-menu-separator">
             <a href="/settings" aria-current={path === "/settings" ? "page" : undefined}>
               Settings
             </a>

@@ -1,0 +1,23 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.actions button {
+  font: inherit;
+  color: var(--accent);
+  background: var(--paper);
+  border: 1px solid var(--accent);
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+.actions button:disabled {
+  color: var(--muted-ink);
+  cursor: default;
+}
+.actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

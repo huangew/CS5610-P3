@@ -33,10 +33,18 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const [authChecking, setAuthChecking] = useState(true);
   const reportDocument = useRef(null);
-  const userChanged = useCallback((user) => {
-    setCurrentUser(user);
-    setAuthChecking(false);
-  }, []);
+  const initialAuthResolved = useRef(false);
+  const userChanged = useCallback(
+    (user) => {
+      setCurrentUser(user);
+      setAuthChecking(false);
+      if (!initialAuthResolved.current) {
+        initialAuthResolved.current = true;
+        if (!user && (isSavedPage || isTopicsPage)) setLoginOpen(true);
+      }
+    },
+    [isSavedPage, isTopicsPage],
+  );
   const requestSignIn = useCallback(() => setLoginOpen(true), []);
   const sessionExpired = useCallback(() => {
     setCurrentUser(null);
@@ -85,16 +93,12 @@ export default function App() {
           <a href="/rankings" aria-current={isRankingsPage ? "page" : undefined}>
             Rankings
           </a>
-          {currentUser && (
-            <>
-              <a href="/saved-papers" aria-current={isSavedPage ? "page" : undefined}>
-                Saved Papers
-              </a>
-              <a href="/my-topics" aria-current={isTopicsPage ? "page" : undefined}>
-                My Topics
-              </a>
-            </>
-          )}
+          <a href="/saved-papers" aria-current={isSavedPage ? "page" : undefined}>
+            Saved Papers
+          </a>
+          <a href="/my-topics" aria-current={isTopicsPage ? "page" : undefined}>
+            My Topics
+          </a>
           <AccountMenu
             key={currentUser?.id ?? "guest"}
             loginOpen={loginOpen}
