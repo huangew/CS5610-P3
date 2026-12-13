@@ -1,9 +1,10 @@
 /* global console, window, document, getComputedStyle */
-import { chromium, out, toolRequire } from "./dependencies.mjs";
+import { chromium, expect, out, toolRequire } from "./dependencies.mjs";
 import assert from "node:assert/strict";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { start } from "./server.mjs";
 
+await mkdir(out + "/screenshots", { recursive: true });
 const source = await readFile(toolRequire.resolve("axe-core/axe.min.js"), "utf8");
 const s = await start(),
   b = await chromium.launch({ channel: "msedge", headless: true });
@@ -37,11 +38,22 @@ try {
       data: { email: `extra-${width}@a11y.invalid`, password: "audit-test-password" },
     });
     await p.goto(s.base + "/papers", { waitUntil: "networkidle" });
-    await tabTo(p.getByRole("button", { name: "Account", exact: true }));
+    const nav = p.getByRole("navigation", { name: "Site navigation" });
+    for (const name of ["Saved Papers", "My Topics"]) {
+      await tabTo(nav.getByRole("link", { name, exact: true }));
+    }
+    const trigger = nav.getByRole("button", { name: "Account", exact: true });
+    await tabTo(trigger);
     await p.keyboard.press("ArrowDown");
-    await p.waitForFunction(() => document.activeElement.closest(".account-dropdown"));
+    const dropdown = nav.getByRole("list", { name: "Account navigation" });
+    const targets = [
+      dropdown.getByRole("link", { name: "Settings", exact: true }),
+      dropdown.getByRole("button", { name: "Sign out", exact: true }),
+    ];
     const menu = [];
-    for (let i = 0; i < 4; i++) {
+    for (const target of targets) {
+      if (menu.length) await p.keyboard.press("Tab");
+      await expect(target).toBeFocused();
       const r = await p.evaluate(() => {
         const e = document.activeElement,
           r = e.getBoundingClientRect();
@@ -59,13 +71,16 @@ try {
         JSON.stringify(r),
       );
       menu.push(r);
-      await p.keyboard.press("Tab");
     }
     await p.keyboard.press("Shift+Tab");
+    await expect(targets[0]).toBeFocused();
     await axe(`account menu after narrow layout fix ${width}`);
     await p.screenshot({ path: `${out}/screenshots/account-final-${width}.png` });
+    await p.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(dropdown).toBeHidden();
     checks.push({
-      name: `Account menu all four targets fit viewport ${width}`,
+      name: `Personal navigation and account menu keyboard order and bounds ${width}`,
       status: "passed",
       targets: menu,
     });

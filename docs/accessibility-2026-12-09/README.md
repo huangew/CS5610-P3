@@ -67,10 +67,13 @@ The 72 functional tests also passed, including the real MongoDB integration test
 
 ## Repeat the checks
 
+The December 9 results above describe the original four-item account menu. The current keyboard scripts check Saved Papers and My Topics in the main navigation, Settings and Sign out in the account menu, and focus after dismissing the automatic sign-in dialog on both personal pages. The commands below save new results outside the repository to preserve the original evidence.
+
 Start the normal backend with the repository's configured `.env`, and build the frontend with `npm run build`. Keep audit-only packages outside the repository:
 
 ```powershell
 $env:A11Y_TOOL_DIR = Join-Path $env:TEMP 'paperpulse-a11y-tools'
+$env:A11Y_OUTPUT_DIR = Join-Path $env:TEMP 'paperpulse-a11y-results'
 npm install --prefix $env:A11Y_TOOL_DIR --no-audit --no-fund axe-core@4.14.0 lighthouse@12.8.2 playwright@1.62.1
 node docs/accessibility-2026-12-09/scripts/audit.mjs
 node docs/accessibility-2026-12-09/scripts/additional.mjs

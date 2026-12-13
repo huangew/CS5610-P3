@@ -145,6 +145,18 @@ try {
       "/settings",
     ]) {
       await nav(path);
+      if (path === "/saved-papers" || path === "/my-topics") {
+        await check(`Guest login dialog and focus return ${path} ${width}`, async () => {
+          const dialog = p.getByRole("dialog", { name: "Sign in", exact: true });
+          await expect(dialog.getByLabel("Email", { exact: true })).toBeFocused();
+          await axe(`guest login ${path} ${width}`);
+          await p.keyboard.press("Escape");
+          await expect(dialog).toBeHidden();
+          await expect(
+            p.locator("#main-content").getByRole("button", { name: "Sign in", exact: true }),
+          ).toBeFocused();
+        });
+      }
       await axe(`guest ${path} ${width}`);
       await inventory(`guest ${path} ${width}`);
       await check(`Skip link ${path} ${width}`, async () => {
