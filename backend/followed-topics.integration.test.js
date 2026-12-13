@@ -97,6 +97,7 @@ test(
           for (const [method, suffix] of [
             ["GET", ""],
             ["GET", "/papers"],
+            ["GET", "/T1/status"],
             ["POST", ""],
             ["PATCH", "/T1"],
             ["DELETE", "/T1"],
@@ -154,6 +155,17 @@ test(
           assert.equal(item.revision, 0);
         },
       );
+      await t.test("paper details show only the signed-in reader's follow status", async () => {
+        const result = await api("/T1/status");
+        assert.equal(result.status, 200);
+        assert.equal(result.cache, "private, no-store");
+        assert.deepEqual(result.body, { followed: true });
+        assert.deepEqual((await api("/T1/status", { cookie: bob.cookie })).body, {
+          followed: false,
+        });
+        assert.deepEqual((await api("/T2/status")).body, { followed: false });
+        assert.equal((await api("/T0/status")).status, 400);
+      });
       await t.test(
         "two users cannot list, stream, edit, check or delete each other's follows",
         async () => {
@@ -293,6 +305,7 @@ test(
         "unfollowing deletes only the owner's record and removes papers from that feed",
         async () => {
           assert.equal((await api("/T1", { method: "DELETE", body: { revision: 1 } })).status, 200);
+          assert.deepEqual((await api("/T1/status")).body, { followed: false });
           assert.equal((await api("/papers?topicId=T1")).status, 404);
           assert.equal((await api("/papers")).body.papers.length, 1);
           assert.equal((await api("", { cookie: bob.cookie })).body.followedTopics.length, 1);

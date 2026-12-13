@@ -144,11 +144,17 @@ export function createFollowedTopicRouter(followed, papers) {
       next(error);
     }
   });
-  async function changed(req, res) {
-    const exists = await followed.findOne(
+  function findFollow(req) {
+    return followed.findOne(
       { userId: req.user._id, topicId: req.topicId },
-      { projection: { _id: 1 } },
+      { projection: { _id: 1 }, maxTimeMS: 10000 },
     );
+  }
+  router.get("/:topicId/status", async (req, res) => {
+    res.json({ followed: Boolean(await findFollow(req)) });
+  });
+  async function changed(req, res) {
+    const exists = await findFollow(req);
     return res.status(exists ? 409 : 404).json({
       error: exists
         ? "This followed topic changed. Reload before editing."
