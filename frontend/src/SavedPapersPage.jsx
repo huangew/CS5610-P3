@@ -69,22 +69,30 @@ export default function SavedPapersPage() {
     <section className="research-index saved-papers-page" aria-labelledby="saved-papers-heading">
       <div className="index-heading">
         <h1 id="saved-papers-heading">Saved papers</h1>
-        <p>Your private reading list</p>
+        <p>Your private reading list and research notes</p>
       </div>
       {checking ? (
         <p role="status">Checking sign-in status…</p>
       ) : !user ? (
         <div className="saved-sign-in">
           <p>Sign in to collect papers, keep notes, and track your reading.</p>
-          <button type="button" onClick={requestSignIn}>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="login-dialog"
+            onClick={requestSignIn}
+          >
             Sign in
           </button>
         </div>
       ) : (
         <>
           <p className="saved-page-intro">
-            A personal bibliography. Save papers from their detail view; expand an entry below to
-            edit your notes and reading status.
+            Save papers from the research index. Open Notes and reading status on any entry to add a
+            personal note or track your reading progress.
+          </p>
+          <p>
+            <a href="/papers">Browse papers</a> to add to your reading list.
           </p>
           <div className="saved-page-filter">
             <label>

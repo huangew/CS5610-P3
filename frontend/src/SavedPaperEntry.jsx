@@ -36,11 +36,14 @@ export default function SavedPaperEntry({ item, onOpen, onChange, onRemove, onRe
       )}
       <p className="saved-paper-meta">
         Saved {dates.format(new Date(item.createdAt))}
+        {paper?.publicationDate && (
+          <> · Published {dates.format(new Date(paper.publicationDate))}</>
+        )}
         {paper && <> · {new Intl.NumberFormat("en").format(paper.citedByCount ?? 0)} citations</>}
       </p>
       <SavedNotePreview notes={item.notes} />
       <details className="saved-entry-notes">
-        <summary>{readingStatuses[item.readingStatus]} · Notes and reading status</summary>
+        <summary>Notes and reading status · {readingStatuses[item.readingStatus]}</summary>
         <SavedPaperEditor
           key={item.revision}
           savedPaper={item}

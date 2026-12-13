@@ -16,6 +16,10 @@ export default function AuthDialog({ open, onClose, onUserChange }) {
     element.querySelector("input")?.focus();
     return () => {
       element.close();
+      // An automatically opened dialog has no trigger for native focus restoration.
+      if (document.activeElement === document.body) {
+        document.querySelector('#main-content button[aria-controls="login-dialog"]')?.focus();
+      }
       document.body.style.overflow = previousOverflow;
     };
   }, [open]);

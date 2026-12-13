@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { paperIdentity } from "./propTypes.js";
 import { useEffect, useRef, useState } from "react";
+import FollowTopicButton from "./FollowTopicButton.jsx";
 import SavedPaperControls from "./SavedPaperControls.jsx";
 import "./PaperDetails.css";
 
@@ -162,6 +163,9 @@ export default function PaperDetails({ selectedPaper, onClose, onSavedChange }) 
               <p>
                 <em>Primary topic.</em> {paper.primaryTopic.name}
               </p>
+            )}
+            {paper.primaryTopic?.id && paper.primaryTopic?.name && (
+              <FollowTopicButton key={paper.primaryTopic.id} topic={paper.primaryTopic} />
             )}
             {paper.topics?.length > 0 ? (
               <ul>

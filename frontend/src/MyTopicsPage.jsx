@@ -95,7 +95,7 @@ export default function MyTopicsPage() {
     <section className="research-index my-topics-page" aria-labelledby="my-topics-heading">
       <div className="index-heading">
         <h1 id="my-topics-heading">My Topics</h1>
-        <p>Your research category tracker</p>
+        <p>Follow your interests and discover recent research</p>
       </div>
       {checking ? (
         <p role="status">Checking sign-in status…</p>
@@ -104,15 +104,20 @@ export default function MyTopicsPage() {
           <p>
             Sign in to follow research topics, keep personal notes, and track recent publications.
           </p>
-          <button type="button" onClick={requestSignIn}>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="login-dialog"
+            onClick={requestSignIn}
+          >
             Sign in
           </button>
         </>
       ) : (
         <>
           <p>
-            Follow research topics in the PaperPulse index. Papers in this feed and comparison are
-            grouped by their main research topic. Additional topic tags are excluded.
+            Search for a topic and select Follow. Return here to find recent publications without
+            repeating your search. The feed and comparisons use each paper’s primary topic.
           </p>
           {!current && <p role="status">Loading followed topics…</p>}
           {current?.error && (
@@ -134,10 +139,13 @@ export default function MyTopicsPage() {
                   </>
                 )}
               </nav>
-              <TopicSearch followedTopics={items} onFollow={(item) => update(item, "")} />
+              <TopicSearch
+                followedTopics={items}
+                onFollow={(item) => update(item, "Topic followed.")}
+              />
               <section aria-labelledby="followed-topics-heading">
                 <h2 id="followed-topics-heading" tabIndex={-1}>
-                  2. Your followed topics
+                  2. Your followed topics ({items.length})
                 </h2>
                 {notice && <p role="status">{notice}</p>}
                 {!items.length && (

@@ -1,160 +1,87 @@
 # PaperPulse — Discover and Track University Research
 
-PaperPulse is a full-stack web application that helps students and researchers discover, organize, and track academic research papers published in 2026 by universities in the United States and Canada.
+PaperPulse helps students and researchers find papers, keep a private reading list, and follow research topics. It indexes 2026 publications with university affiliations in the United States or Canada. Paper details link to the original publication when a link is available.
 
-Users can search for research papers, explore university rankings, save papers to personal reading lists, and follow research categories to stay updated on recent publications.
+[Live application](https://paperpulse.up.railway.app/) · [Source code](https://github.com/infiniwire/CS5610-P3) · [Presentation slides](https://docs.google.com/presentation/d/1-Wb3bF-cQ0_Dj9BkOcp4qgJsg0uFDE2gsVt0IWQt-4c/edit?usp=sharing) · [Quick start](#run-locally) · [Accessibility results](#accessibility)
 
-## 1. Authors
+| Project information  | Details                                                        |
+| -------------------- | -------------------------------------------------------------- |
+| University           | Northeastern University                                        |
+| Course               | CS 5610 — Web Development                                      |
+| Class link           | https://johnguerra.co/classes/webDevelopment_online_fall_2026/ |
+| Public narrated demo | <!-- Add the public video URL here. -->                        |
 
-- **Sheng Qin** — Paper Discovery, Saved Papers, Authentication, and Research Analytics
-- **Tian Yuan** — Research Category Tracker, Followed Topics CRUD, Recent Papers Dashboard, and University Comparison
+![PaperPulse Papers page with search fields, university and month filters, and research paper results](assets/paperpulse-papers.jpg)
 
-**Course:** CS 5610 — Web Development
+## Authors
 
-**University:** Northeastern University
+| Author    | Main contributions                                                                       |
+| --------- | ---------------------------------------------------------------------------------------- |
+| Sheng Qin | Paper discovery, saved papers, authentication, and research analytics                    |
+| Tian Yuan | Research topic tracking, followed topics CRUD, recent papers, and university comparisons |
 
-## 2. Project Objective
+## Project objective
 
-The goal of PaperPulse is to provide a centralized platform for exploring and managing university research publications.
+A student working on a literature review needs to find relevant papers, remember what they have read, and check for new work without rebuilding the same search each week. PaperPulse connects those tasks. A researcher can also compare universities within a topic and month, then inspect the publications behind the numbers.
 
-The application addresses three main challenges:
+## How to use PaperPulse
 
-- **Research Discovery:** Finding relevant papers across universities, authors, research categories, and publication dates.
-- **Research Organization:** Saving interesting papers, maintaining reading notes, and tracking reading progress.
-- **Research Monitoring:** Following research categories, discovering newly published papers, and comparing research activity across universities.
+You can browse **Papers**, **Rankings**, and **Analysis** without an account. Register or sign in to save personal notes, reading progress, and followed topics.
 
-PaperPulse focuses on research papers published in 2026 with institutional affiliations in the United States or Canada.
+1. **Find a paper.** Open **Papers** and search by title, author, or topic. Narrow the results by university and month. Sort by citation count or remove individual filters to adjust the search.
+2. **Build a reading list.** Open a paper's details and save it. In **Saved Papers**, add a note, set the status to **Unread**, **Reading**, or **Read**, and filter by status. Remove a paper when you no longer need it in your list.
+3. **Follow a topic.** In the version in this repository, open a paper's details and follow its primary topic, or search for a topic in **My Topics**. Add a personal note or unfollow the topic at any time.
+4. **Review new work.** In **My Topics**, select a followed topic to see recent papers. Recording a review updates the topic's last-reviewed time. It leaves individual paper reading statuses unchanged.
+5. **Compare universities.** Select a topic and month to compare publication counts. In **Rankings**, inspect the selected metric and its calculation. Use **Analysis** to explore publication and citation patterns.
 
-## 3. Key Features
+Rankings describe the papers in the stored collection. A high publication count measures output within that collection and does not establish research quality.
 
-### 3.1 Paper Discovery
+## Design and usability
 
-- Browse research papers imported from OpenAlex.
-- Search papers by title, author, and research category.
-- Filter publications by university and publication month.
-- Sort papers by cumulative citation count.
-- View paper details and publication metadata.
+The layout borrows from academic publications. **Latin Modern Roman** uses regular, bold, and italic styles to distinguish text, headings, and supporting information. A warm paper background (`#fffefb`), dark text (`#211d19`), and deep red links (`#7b2923`) keep long lists readable. Thin rules separate sections. Persistent navigation keeps personal tools within reach.
 
-### 3.2 Saved Papers
+[Project proposal](Doc/proposal.txt) · [Design document and user stories](Doc/design-document.md) · [Original mockups](Doc/design-mockups/) · [Font license](frontend/public/fonts/GUST-FONT-LICENSE.txt)
 
-Authenticated users can manage their personal research reading lists.
+### Usability studies
 
-- Save papers to a personal collection.
-- View saved papers.
-- Add and update reading notes.
-- Track reading status: Unread, Reading, or Read.
-- Remove papers from the saved collection.
+Each author documented three participant sessions. The studies examined paper discovery, saving, topic tracking, recent publications, and university rankings. The reports distinguish observed behavior from proposed changes.
 
-### 3.3 Research Category Tracker
+| Author    | Study report                                                                |
+| --------- | --------------------------------------------------------------------------- |
+| Sheng Qin | [Usability study report (PDF)](Doc/interview/Sheng-Qin-Usability-Study.pdf) |
+| Tian Yuan | [Usability study report (PDF)](Doc/interview/Tian-Yuan-Usability-Study.pdf) |
 
-Users can follow research topics and monitor publication activity.
+### Changes informed by the studies
 
-- Search and discover research categories.
-- Follow selected research categories.
-- View and manage followed categories.
-- Update or remove followed topics.
-- Track when each category was last checked.
+| What participants experienced                                                              | What changed in this version                                                                                          | Where to try it                                 |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Some looked under Account for personal tools or needed help finding My Topics.             | Added direct navigation links, explained the purpose of following topics, and added a follow action to paper details. | Papers → Paper details → Follow, then My Topics |
+| Participants had difficulty identifying which filters were active.                         | Listed applied search conditions above the results and added individual removal controls.                             | Papers → Apply multiple filters                 |
+| Participants questioned whether rankings reflected volume, citations, or research quality. | Added the source, coverage period, ranking metric, and calculation notes alongside the table.                         | Rankings → Universities                         |
 
-### 3.4 Recent Papers Dashboard
+These changes address findings from the original sessions. The reported participant ratings describe the version participants used during the studies.
 
-- View recently published papers in followed research categories.
-- Monitor publication updates for topics of interest.
-- Access relevant papers directly from the dashboard.
+## Accessibility
 
-### 3.5 University Comparison
+PaperPulse uses native controls and dialogs, visible keyboard focus, and text labels. On **My Topics** and **Saved Papers**, a guest can press **Escape** to dismiss the automatic login dialog. Focus returns to the page's **Sign in** button when there is no previous control to restore.
 
-- Compare universities by the number of papers published.
-- Filter comparisons by research category and publication month.
-- Explore research activity across institutions.
+| Local audit       | Recorded results                                                                                                                                 | Evidence                                                                                                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| December 9, 2026  | 74 keyboard checks passed. Axe reported zero automated violations across 74 states after fixes. All 20 Lighthouse accessibility scores were 100. | [Report and manual review notes](docs/accessibility-2026-12-09/README.md) · [Screenshots](docs/accessibility-2026-12-09/screenshots/)                                                                           |
+| December 12, 2026 | All 12 Lighthouse accessibility snapshots scored 100. The baseline also scored 100. Additional checks covered dialog focus and Escape behavior.  | [Report and reproduction steps](docs/accessibility-2026-12-12/README.md) · [JSON summary](docs/accessibility-2026-12-12/lighthouse/summary.json) · [24 screenshots](docs/accessibility-2026-12-12/screenshots/) |
 
-### 3.6 Research Analytics and Rankings
+The December 12 audit covered two routes at desktop (1280 × 900) and emulated mobile (390 × 844) sizes. Each route was tested with the guest login dialog open, after dismissal, and with a signed-in user viewing a populated list. The audit used a local production build, a temporary MongoDB database, and real Passport sessions. These results do not certify WCAG conformance or verify the current Railway deployment.
 
-- Explore publication statistics and research trends.
-- View rankings of papers, universities, authors, and research topics.
-- Analyze citation distributions and publication activity.
-
-### 3.7 User Authentication
-
-- Register a user account.
-- Log in and log out.
-- Maintain authenticated sessions using Passport.js.
-- Keep saved papers and followed topics associated with individual users.
-
-## 4. Technology Stack
-
-| Layer             | Technologies                                |
-| ----------------- | ------------------------------------------- |
-| Frontend          | React, React Hooks, JavaScript, HTML5, CSS3 |
-| Backend           | Node.js, Express.js                         |
-| Database          | MongoDB (Native Node.js Driver)             |
-| Authentication    | Passport.js, Express Session                |
-| API Communication | Fetch API                                   |
-| Research Data     | OpenAlex                                    |
-| Testing           | Node.js Test Runner                         |
-| Code Quality      | ESLint, Prettier                            |
-| Deployment        | Railway                                     |
-
-The application uses client-side rendering with React and communicates with the Express backend through RESTful APIs.
-
-## 5. Project Structure
-
-```text
-CS5610-P3/
-├── backend/
-│   ├── server.js
-│   ├── database.js
-│   ├── auth.js
-│   ├── papers.js
-│   ├── saved-papers.js
-│   ├── followed-topics.js
-│   ├── topics.js
-│   ├── topic-input.js
-│   ├── rankings.js
-│   ├── analysis.js
-│   ├── import-openalex.js
-│   └── package.json
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── MyTopicsPage.jsx
-│   │   ├── TopicSearch.jsx
-│   │   ├── FollowedTopicEntry.jsx
-│   │   ├── RecentTopicPapers.jsx
-│   │   ├── TopicUniversityComparison.jsx
-│   │   └── topicRequest.js
-│   └── package.json
-│
-├── Doc/
-│   ├── design-document.md
-│   └── design-mockups/
-│       ├── login.png
-│       ├── papers.png
-│       ├── details.png
-│       ├── saved.png
-│       ├── my-topics.png
-│       └── rankings.png
-│
-├── .gitattributes
-├── .gitignore
-├── eslint.config.mjs
-├── package.json
-├── LICENSE
-└── README.md
-```
-
-## 6. Installation and Setup
+## Run locally
 
 ### Prerequisites
 
-Before running the application, ensure that the following are available:
+- Node.js 22.13.0 or later in the 22.x release line, with npm
+- A running MongoDB instance with access to the `paperpulse` database
+- Git for cloning, or an extracted copy of the project
+- An OpenAlex API key only if you plan to import publications
 
-- Node.js 22.13 or later within the 22.x release line, and npm
-- MongoDB database connection
-- Git
-
-### Install from the repository root
+### 1. Install dependencies
 
 ```bash
 git clone https://github.com/infiniwire/CS5610-P3.git
@@ -162,149 +89,111 @@ cd CS5610-P3
 npm ci
 ```
 
-The root npm workspace installs the backend and frontend dependencies from the shared lockfile.
+If you downloaded a ZIP, open the extracted folder containing the root `package.json` and run `npm ci` there. The root workspace installs both frontend and backend dependencies.
 
-### Configure environment variables
+### 2. Configure the environment
 
-Create a `.env` file in the project root directory.
+Create a file named `.env` in the repository root. This example assumes MongoDB is running locally.
 
-```env
-MONGODB_URI=your_mongodb_connection_string
-SESSION_SECRET=your_secure_session_secret
+```dotenv
+MONGODB_URI=mongodb://127.0.0.1:27017
+SESSION_SECRET=
+PORT=3000
+OPENALEX_API_KEY=
 ```
 
-The session secret must contain at least 32 bytes. Use a MongoDB connection with access to the
-`paperpulse` database. The OpenAlex importer also requires `OPENALEX_API_KEY` when importing data.
+Generate a random session secret and paste the output after `SESSION_SECRET=`. The server requires at least 32 bytes.
 
-**Security:** Never commit the `.env` file or any real credentials to GitHub.
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
 
-### Run in development
+Keep credentials in your local `.env` or deployment environment. Never commit that file, a private connection string, or an API key.
+
+### 3. Populate an empty database
+
+Skip this step if your database already contains the research collection. To load a small date range into a development database, set `OPENALEX_API_KEY` and run the following command before starting the server.
+
+```bash
+npm run import:openalex -- 2026-01-07 2026-01-01
+```
+
+The importer accepts the **end date first**, followed by an optional start date. This example requests January 1–7, 2026. It writes publication metadata to MongoDB and uses your OpenAlex API quota. The application does not bundle the full research collection.
+
+### 4. Start development servers
 
 ```bash
 npm run dev
 ```
 
-Open the URL printed by Vite, usually `http://localhost:5173`. The root command starts both
-workspaces, and Vite proxies API requests to Express on port 3000 by default.
+Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). Vite forwards requests under `/api` to Express on port 3000 by default.
 
-### Build and run
+### 5. Build and run the production bundle
+
+Stop the development servers first if they are using the same port.
 
 ```bash
 npm run build
 npm start
 ```
 
-Open `http://localhost:3000`. Express serves the production build from `frontend/dist/` and provides
-the REST API endpoints.
+Open [localhost:3000](http://localhost:3000). Express serves the compiled React application from `frontend/dist/` and handles API requests.
 
-## 7. Database
+## Architecture and data
 
-PaperPulse uses MongoDB to store research data and user-specific information.
+| Layer          | Implementation                                                              |
+| -------------- | --------------------------------------------------------------------------- |
+| Frontend       | React, React Hooks, PropTypes, Vite, component stylesheets, and CSS Modules |
+| Backend        | Node.js and Express REST endpoints                                          |
+| Authentication | Passport Local, Express Session, and connect-mongo                          |
+| Storage        | MongoDB with the native Node.js driver                                      |
+| Research data  | [OpenAlex](https://openalex.org/) publication metadata                      |
+| Deployment     | Railway                                                                     |
 
-Major collections include:
+The research collection contains real OpenAlex records. The [public dataset summary](https://paperpulse.up.railway.app/api/papers/summary) reports the indexed count and publication dates. Synthetic fixtures are used separately for automated tests.
 
-| Collection       | Purpose                                                     |
-| ---------------- | ----------------------------------------------------------- |
-| `papers`         | Research publications and metadata                          |
-| `users`          | Registered user accounts                                    |
-| `savedPapers`    | User reading lists, notes, and reading status               |
-| `followedTopics` | User research interests, notes, and last-checked times      |
-| `sessions`       | Passport login sessions                                     |
-| `appCache`       | Cached research statistics, rankings, and topic comparisons |
+### MongoDB collections
 
-Research publication metadata is imported from OpenAlex.
+| Collection       | Purpose                                                            |
+| ---------------- | ------------------------------------------------------------------ |
+| `papers`         | Publication metadata, authors, affiliations, topics, and citations |
+| `users`          | Registered accounts                                                |
+| `savedPapers`    | Each user's saved papers, notes, and reading status                |
+| `followedTopics` | Each user's followed topics, notes, and review times               |
+| `sessions`       | Server-side login sessions                                         |
+| `appCache`       | Cached summaries, rankings, and topic comparisons                  |
 
-The application uses the native MongoDB Node.js driver rather than Mongoose.
+Two user-owned collections support all four CRUD operations. Both require authentication.
 
-## 8. Testing and Code Quality
+| Collection                                    | Create         | Read                  | Update                        | Delete               |
+| --------------------------------------------- | -------------- | --------------------- | ----------------------------- | -------------------- |
+| [Saved papers](backend/saved-papers.js)       | Save a paper   | View the reading list | Edit notes or status          | Remove a saved paper |
+| [Followed topics](backend/followed-topics.js) | Follow a topic | View followed topics  | Edit notes or record a review | Unfollow a topic     |
 
-The project includes automated tests for backend functionality and selected frontend utilities.
+## Testing and code quality
 
-Test files cover:
+Run these commands from the project root.
 
-- Paper search and query validation.
-- Saved paper CRUD and user isolation.
-- Followed topic functionality.
-- Research topic queries.
-- Rankings and analytics.
-- Dataset summary and caching.
-- Frontend topic request utilities.
+| Command                | Purpose                                                |
+| ---------------------- | ------------------------------------------------------ |
+| `npm run lint`         | Run ESLint with zero warnings allowed                  |
+| `npm run format:check` | Check formatting with Prettier                         |
+| `npm run check`        | Run both static checks                                 |
+| `npm run build`        | Compile the production frontend                        |
+| `npm test`             | Run backend and frontend tests with Node's test runner |
 
-The project uses ESLint for code quality and Prettier for consistent formatting.
-
-Run the checks from the repository root.
+Database integration tests can be skipped when no test connection is available. To run both suites, create a local `.env.test` with a `MONGODB_URI` pointing to a dedicated test instance. The test account needs permission to create and drop temporary test databases.
 
 ```bash
-npm run check
-npm run build
-npm test
+node --env-file=.env.test --test backend/*.test.js frontend/src/*.test.js
 ```
 
-To include both MongoDB integration suites, load the root `.env` when running the tests.
+The [December 12 test log](docs/accessibility-2026-12-12/tests.txt) records 72 passing tests, zero failures, and zero skips. Coverage includes search validation, reading lists, topic tracking, user isolation, rankings, and caching.
 
-```bash
-node --env-file=.env --test backend/*.test.js frontend/src/*.test.js
-```
+## Deployment
 
-The integration suites create and clean up separate test databases. The MongoDB connection used
-for testing needs permission to create and drop those databases.
+On Railway, use the repository root as the working directory. Install dependencies with `npm ci`, build with `npm run build`, and start with `npm start`. Configure `MONGODB_URI` and `SESSION_SECRET` in the service environment. Use the platform-provided `PORT` and serve the application over HTTPS. After deployment, verify the public paper search and test saving a paper and following a topic with a new account.
 
-## 9. Design Documentation
+## License
 
-The project design document includes:
-
-- Project description
-- User personas
-- User stories
-- Design mockups
-
-See [Design Document](Doc/design-document.md).
-
-### Design Mockups
-
-**Paper Discovery**
-
-![Paper Discovery](Doc/design-mockups/papers.png)
-
-**Paper Details**
-
-![Paper Details](Doc/design-mockups/details.png)
-
-**Saved Papers**
-
-![Saved Papers](Doc/design-mockups/saved.png)
-
-**Research Category Tracker**
-
-![Research Category Tracker](Doc/design-mockups/my-topics.png)
-
-**Research Rankings**
-
-![Research Rankings](Doc/design-mockups/rankings.png)
-
-**Login**
-
-![Login](Doc/design-mockups/login.png)
-
-## 10. Deployment
-
-**Live Application:** [PaperPulse on Railway](https://paperpulse.up.railway.app/)
-
-**Presentation Slides:** [PaperPulse on Google Slides](https://docs.google.com/presentation/d/1-Wb3bF-cQ0_Dj9BkOcp4qgJsg0uFDE2gsVt0IWQt-4c/edit?usp=sharing)
-
-**Demo Video:** [Add public narrated demonstration URL]
-
-The application is designed to be deployed on Railway, with Express serving the React production build and MongoDB providing persistent data storage.
-
-### Live Papers page
-
-![PaperPulse Papers page showing search fields, university and month filters, and live paper results](assets/paperpulse-papers.jpg)
-
-## 11. License
-
-PaperPulse source code is available under the [MIT License](LICENSE).
-
-## 12. Acknowledgments
-
-- **OpenAlex** — Research publication metadata.
-- **Northeastern University CS 5610** — Course project guidance.
+Copyright © 2026 Sheng Qin and Tian Yuan. PaperPulse source code is available under the [MIT License](LICENSE).

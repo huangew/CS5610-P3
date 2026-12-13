@@ -1,0 +1,170 @@
+[
+  {
+    "key": "guest-my-topics-login-desktop",
+    "path": "/my-topics",
+    "dialog": true,
+    "selector": "#login-dialog[open] input",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:34.061Z"
+  },
+  {
+    "key": "guest-my-topics-desktop",
+    "path": "/my-topics",
+    "dialog": false,
+    "selector": ".research-index button",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:36.630Z"
+  },
+  {
+    "key": "guest-saved-papers-login-desktop",
+    "path": "/saved-papers",
+    "dialog": true,
+    "selector": "#login-dialog[open] input",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:39.610Z"
+  },
+  {
+    "key": "guest-saved-papers-desktop",
+    "path": "/saved-papers",
+    "dialog": false,
+    "selector": ".research-index button",
+    "signedIn": false,
+    "mobile": false,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:41.992Z"
+  },
+  {
+    "key": "guest-my-topics-login-mobile",
+    "path": "/my-topics",
+    "dialog": true,
+    "selector": "#login-dialog[open] input",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:44.939Z"
+  },
+  {
+    "key": "guest-my-topics-mobile",
+    "path": "/my-topics",
+    "dialog": false,
+    "selector": ".research-index button",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:47.309Z"
+  },
+  {
+    "key": "guest-saved-papers-login-mobile",
+    "path": "/saved-papers",
+    "dialog": true,
+    "selector": "#login-dialog[open] input",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:50.259Z"
+  },
+  {
+    "key": "guest-saved-papers-mobile",
+    "path": "/saved-papers",
+    "dialog": false,
+    "selector": ".research-index button",
+    "signedIn": false,
+    "mobile": true,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:52.607Z"
+  },
+  {
+    "key": "signed-in-my-topics-desktop",
+    "path": "/my-topics",
+    "dialog": false,
+    "selector": ".followed-topic-entry",
+    "signedIn": true,
+    "mobile": false,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:56.228Z"
+  },
+  {
+    "key": "signed-in-saved-papers-desktop",
+    "path": "/saved-papers",
+    "dialog": false,
+    "selector": ".saved-paper-list li",
+    "signedIn": true,
+    "mobile": false,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:45:59.713Z"
+  },
+  {
+    "key": "signed-in-my-topics-mobile",
+    "path": "/my-topics",
+    "dialog": false,
+    "selector": ".followed-topic-entry",
+    "signedIn": true,
+    "mobile": true,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:46:02.756Z"
+  },
+  {
+    "key": "signed-in-saved-papers-mobile",
+    "path": "/saved-papers",
+    "dialog": false,
+    "selector": ".saved-paper-list li",
+    "signedIn": true,
+    "mobile": true,
+    "scores": {
+      "accessibility": 100
+    },
+    "failed": [],
+    "version": "12.8.2",
+    "fetchTime": "2026-12-13T00:46:05.923Z"
+  }
+]

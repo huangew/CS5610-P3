@@ -1,0 +1,453 @@
+
+> test
+> node --test backend/*.test.js frontend/src/*.test.js
+
+TAP version 13
+# Subtest: citation bands reconcile with the histogram; unknowns stay separate
+ok 1 - citation bands reconcile with the histogram; unknowns stay separate
+  ---
+  duration_ms: 2.114833
+  type: 'test'
+  ...
+# Subtest: Lorenz concentration uses papers, not histogram groups
+ok 2 - Lorenz concentration uses papers, not histogram groups
+  ---
+  duration_ms: 0.203
+  type: 'test'
+  ...
+# Subtest: median of an even population averages the two central paper counts
+ok 3 - median of an even population averages the two central paper counts
+  ---
+  duration_ms: 0.110875
+  type: 'test'
+  ...
+# Subtest: equal counts follow the equality line; zero and missing populations avoid invented concentration
+ok 4 - equal counts follow the equality line; zero and missing populations avoid invented concentration
+  ---
+  duration_ms: 0.122541
+  type: 'test'
+  ...
+# (node:70324) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: concurrent requests share one calculation and restart reuses MongoDB snapshot
+ok 5 - concurrent requests share one calculation and restart reuses MongoDB snapshot
+  ---
+  duration_ms: 4.954334
+  type: 'test'
+  ...
+# Subtest: server refreshes after seven days without a browser request
+ok 6 - server refreshes after seven days without a browser request
+  ---
+  duration_ms: 2.078417
+  type: 'test'
+  ...
+# Subtest: serves the previous snapshot during refresh and retries failed refreshes
+ok 7 - serves the previous snapshot during refresh and retries failed refreshes
+  ---
+  duration_ms: 3.344875
+  type: 'test'
+  ...
+# Subtest: expired snapshot on restart remains available while it refreshes
+ok 8 - expired snapshot on restart remains available while it refreshes
+  ---
+  duration_ms: 1.393625
+  type: 'test'
+  ...
+# Subtest: an initial failure recovers on the scheduled retry
+ok 9 - an initial failure recovers on the scheduled retry
+  ---
+  duration_ms: 5.148792
+  type: 'test'
+  ...
+# Subtest: research category tracker with isolated MongoDB and real Passport sessions
+    # Subtest: every personal route requires authentication and disables shared caching
+    ok 1 - every personal route requires authentication and disables shared caching
+      ---
+      duration_ms: 10.581791
+      type: 'test'
+      ...
+    # Subtest: only actual primary topics can be followed; forged ownership is rejected
+    ok 2 - only actual primary topics can be followed; forged ownership is rejected
+      ---
+      duration_ms: 40.292792
+      type: 'test'
+      ...
+    # Subtest: concurrent follows normalize identities and cannot create duplicates
+    ok 3 - concurrent follows normalize identities and cannot create duplicates
+      ---
+      duration_ms: 9.829125
+      type: 'test'
+      ...
+    # Subtest: two users cannot list, stream, edit, check or delete each other's follows
+    ok 4 - two users cannot list, stream, edit, check or delete each other's follows
+      ---
+      duration_ms: 18.939375
+      type: 'test'
+      ...
+    # Subtest: notes use revisions; checking uses server time and preserves the note
+    ok 5 - notes use revisions; checking uses server time and preserves the note
+      ---
+      duration_ms: 12.146584
+      type: 'test'
+      ...
+    # Subtest: recent papers use primary topic, stable date ordering and 20-row pages
+    ok 6 - recent papers use primary topic, stable date ordering and 20-row pages
+      ---
+      duration_ms: 16.948875
+      type: 'test'
+      ...
+    # Subtest: university aggregation deduplicates affiliations and respects month boundaries
+    ok 7 - university aggregation deduplicates affiliations and respects month boundaries
+      ---
+      duration_ms: 5.431875
+      type: 'test'
+      ...
+    # Subtest: invalid values, client timestamps and unsupported fields are rejected
+    ok 8 - invalid values, client timestamps and unsupported fields are rejected
+      ---
+      duration_ms: 18.069708
+      type: 'test'
+      ...
+    # Subtest: unfollowing deletes only the owner's record and removes papers from that feed
+    ok 9 - unfollowing deletes only the owner's record and removes papers from that feed
+      ---
+      duration_ms: 16.852292
+      type: 'test'
+      ...
+    1..9
+ok 10 - research category tracker with isolated MongoDB and real Passport sessions
+  ---
+  duration_ms: 675.364959
+  type: 'test'
+  ...
+# Subtest: search combines all fields with university/month filters and pagination
+ok 11 - search combines all fields with university/month filters and pagination
+  ---
+  duration_ms: 1.484542
+  type: 'test'
+  ...
+# Subtest: search treats punctuation and regex patterns as literal text
+ok 12 - search treats punctuation and regex patterns as literal text
+  ---
+  duration_ms: 0.218917
+  type: 'test'
+  ...
+# Subtest: blank search preserves browsing and rejects operator objects, repeated fields, and long inputs
+ok 13 - blank search preserves browsing and rejects operator objects, repeated fields, and long inputs
+  ---
+  duration_ms: 0.3655
+  type: 'test'
+  ...
+# Subtest: equal scores share competition ranks and ties have a stable identity order
+ok 14 - equal scores share competition ranks and ties have a stable identity order
+  ---
+  duration_ms: 0.664709
+  type: 'test'
+  ...
+# Subtest: publication and citation rankings use their own population-wide score
+ok 15 - publication and citation rankings use their own population-wide score
+  ---
+  duration_ms: 0.12075
+  type: 'test'
+  ...
+# Subtest: global ranks remain correct after slicing later pages; zero ties and empty lists are valid
+ok 16 - global ranks remain correct after slicing later pages; zero ties and empty lists are valid
+  ---
+  duration_ms: 1.100833
+  type: 'test'
+  ...
+# Subtest: mean rankings differ from total citations and use unrounded values for ranking
+ok 17 - mean rankings differ from total citations and use unrounded values for ranking
+  ---
+  duration_ms: 0.502666
+  type: 'test'
+  ...
+# Subtest: empty data still returns an available, empty university mean board
+ok 18 - empty data still returns an available, empty university mean board
+  ---
+  duration_ms: 0.93525
+  type: 'test'
+  ...
+# Subtest: saved paper CRUD with real sessions and isolated MongoDB data
+    # Subtest: every operation requires authentication
+    ok 1 - every operation requires authentication
+      ---
+      duration_ms: 8.976541
+      type: 'test'
+      ...
+    # Subtest: create accepts only indexed papers and rejects forged ownership
+    ok 2 - create accepts only indexed papers and rejects forged ownership
+      ---
+      duration_ms: 21.928458
+      type: 'test'
+      ...
+    # Subtest: notes and all reading states persist; repeated saves retain notes
+    ok 3 - notes and all reading states persist; repeated saves retain notes
+      ---
+      duration_ms: 13.984333
+      type: 'test'
+      ...
+    # Subtest: another user cannot read, edit or delete the record, and can independently save the same paper
+    ok 4 - another user cannot read, edit or delete the record, and can independently save the same paper
+      ---
+      duration_ms: 17.445084
+      type: 'test'
+      ...
+    # Subtest: invalid updates, query injection, malformed JSON and non-JSON writes are rejected
+    ok 5 - invalid updates, query injection, malformed JSON and non-JSON writes are rejected
+      ---
+      duration_ms: 20.93075
+      type: 'test'
+      ...
+    # Subtest: concurrent saves remain unique; list pages contain at most twenty works and support status filters
+    ok 6 - concurrent saves remain unique; list pages contain at most twenty works and support status filters
+      ---
+      duration_ms: 64.134125
+      type: 'test'
+      ...
+    # Subtest: batch saved states include only requested works belonging to the current user
+    ok 7 - batch saved states include only requested works belonging to the current user
+      ---
+      duration_ms: 8.964667
+      type: 'test'
+      ...
+    # Subtest: stale or concurrent edits cannot silently overwrite notes or delete newer changes
+    ok 8 - stale or concurrent edits cannot silently overwrite notes or delete newer changes
+      ---
+      duration_ms: 9.696792
+      type: 'test'
+      ...
+    # Subtest: removed index records leave private notes available; logout revokes access
+    ok 9 - removed index records leave private notes available; logout revokes access
+      ---
+      duration_ms: 12.346125
+      type: 'test'
+      ...
+    1..9
+ok 19 - saved paper CRUD with real sessions and isolated MongoDB data
+  ---
+  duration_ms: 665.544625
+  type: 'test'
+  ...
+# (node:70329) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: topic identity normalizes IDs and rejects operators and repeated values
+ok 20 - topic identity normalizes IDs and rejects operators and repeated values
+  ---
+  duration_ms: 1.098625
+  type: 'test'
+  ...
+# Subtest: month ranges are UTC half-open boundaries including December rollover and leap years
+ok 21 - month ranges are UTC half-open boundaries including December rollover and leap years
+  ---
+  duration_ms: 0.641542
+  type: 'test'
+  ...
+# Subtest: public comparison caches separate every normalized topic/month and refresh weekly
+ok 22 - public comparison caches separate every normalized topic/month and refresh weekly
+  ---
+  duration_ms: 4.59825
+  type: 'test'
+  ...
+# Subtest: country scopes reject repeated values, objects and unsupported countries
+ok 23 - country scopes reject repeated values, objects and unsupported countries
+  ---
+  duration_ms: 0.423584
+  type: 'test'
+  ...
+# Subtest: research fields normalize OpenAlex IDs and reject topics, objects and unknown IDs
+ok 24 - research fields normalize OpenAlex IDs and reject topics, objects and unknown IDs
+  ---
+  duration_ms: 0.163458
+  type: 'test'
+  ...
+# Subtest: comparison includes universities below the ranking cutoff and preserves missing citations
+ok 25 - comparison includes universities below the ranking cutoff and preserves missing citations
+  ---
+  duration_ms: 0.826083
+  type: 'test'
+  ...
+# Subtest: country ranks are recomputed across the complete population before the top-100 cutoff
+ok 26 - country ranks are recomputed across the complete population before the top-100 cutoff
+  ---
+  duration_ms: 0.125292
+  type: 'test'
+  ...
+# Subtest: university ranking aggregation and public API with isolated MongoDB
+    # Subtest: field and country combine using primary fields, without including secondary tags or missing fields
+    ok 1 - field and country combine using primary fields, without including secondary tags or missing fields
+      ---
+      duration_ms: 3.8215
+      type: 'test'
+      ...
+    # Subtest: collaborations count once per university and means exclude unknown citations
+    ok 2 - collaborations count once per university and means exclude unknown citations
+      ---
+      duration_ms: 0.157083
+      type: 'test'
+      ...
+    # Subtest: API scopes, snapshot caching and invalid query values
+    ok 3 - API scopes, snapshot caching and invalid query values
+      ---
+      duration_ms: 73.379375
+      type: 'test'
+      ...
+    1..3
+ok 27 - university ranking aggregation and public API with isolated MongoDB
+  ---
+  duration_ms: 139.605583
+  type: 'test'
+  ...
+# Subtest: fresh persisted analysis renders without an API request
+ok 28 - fresh persisted analysis renders without an API request
+  ---
+  duration_ms: 1.501667
+  type: 'test'
+  ...
+# Subtest: expired analysis is retained through failures, and repeated requests share a refresh
+ok 29 - expired analysis is retained through failures, and repeated requests share a refresh
+  ---
+  duration_ms: 2.216541
+  type: 'test'
+  ...
+# Subtest: disabled browser storage does not prevent loading analysis
+ok 30 - disabled browser storage does not prevent loading analysis
+  ---
+  duration_ms: 1.206459
+  type: 'test'
+  ...
+# Subtest: responses without country analysis cannot poison the new snapshot cache
+ok 31 - responses without country analysis cannot poison the new snapshot cache
+  ---
+  duration_ms: 1.753541
+  type: 'test'
+  ...
+# Subtest: a fresh browser snapshot renders immediately without fetching
+ok 32 - a fresh browser snapshot renders immediately without fetching
+  ---
+  duration_ms: 2.617084
+  type: 'test'
+  ...
+# Subtest: an expired snapshot stays visible and concurrent loads share one request
+ok 33 - an expired snapshot stays visible and concurrent loads share one request
+  ---
+  duration_ms: 2.139667
+  type: 'test'
+  ...
+# Subtest: storage being blocked still permits loading and reusing the summary
+ok 34 - storage being blocked still permits loading and reusing the summary
+  ---
+  duration_ms: 1.191292
+  type: 'test'
+  ...
+# Subtest: bookmarked searches preserve every applied filter, sort and page accepted by the API
+ok 35 - bookmarked searches preserve every applied filter, sort and page accepted by the API
+  ---
+  duration_ms: 2.901917
+  type: 'test'
+  ...
+# Subtest: invalid URL filters fall back to browsing without sending invalid requests
+ok 36 - invalid URL filters fall back to browsing without sending invalid requests
+  ---
+  duration_ms: 0.191875
+  type: 'test'
+  ...
+# Subtest: unapplied changes include university and month but ignore harmless surrounding spaces
+ok 37 - unapplied changes include university and month but ignore harmless surrounding spaces
+  ---
+  duration_ms: 0.102
+  type: 'test'
+  ...
+# Subtest: publication links prefer the publisher address and fall back to a DOI
+ok 38 - publication links prefer the publisher address and fall back to a DOI
+  ---
+  duration_ms: 0.757625
+  type: 'test'
+  ...
+# Subtest: an OpenAlex source fallback is labeled as a record, and does not hide a DOI
+ok 39 - an OpenAlex source fallback is labeled as a record, and does not hide a DOI
+  ---
+  duration_ms: 0.135333
+  type: 'test'
+  ...
+# Subtest: invalid or non-web metadata cannot create an executable publication link
+ok 40 - invalid or non-web metadata cannot create an executable publication link
+  ---
+  duration_ms: 0.174416
+  type: 'test'
+  ...
+# Subtest: fresh ranking snapshots are reused without fetching, including across board changes
+ok 41 - fresh ranking snapshots are reused without fetching, including across board changes
+  ---
+  duration_ms: 2.671292
+  type: 'test'
+  ...
+# Subtest: expired rankings stay available after failure, and concurrent retries share one request
+ok 42 - expired rankings stay available after failure, and concurrent retries share one request
+  ---
+  duration_ms: 3.234417
+  type: 'test'
+  ...
+# Subtest: disabled storage does not prevent loading and caching rankings
+ok 43 - disabled storage does not prevent loading and caching rankings
+  ---
+  duration_ms: 0.635583
+  type: 'test'
+  ...
+# Subtest: an old response without the mean board is rejected instead of poisoning the new cache
+ok 44 - an old response without the mean board is rejected instead of poisoning the new cache
+  ---
+  duration_ms: 1.59125
+  type: 'test'
+  ...
+# Subtest: saving only a reading status does not claim that a note was saved
+ok 45 - saving only a reading status does not claim that a note was saved
+  ---
+  duration_ms: 0.45275
+  type: 'test'
+  ...
+# Subtest: feedback distinguishes a saved note, cleared note and combined update
+ok 46 - feedback distinguishes a saved note, cleared note and combined update
+  ---
+  duration_ms: 0.115625
+  type: 'test'
+  ...
+# Subtest: personal topic reads and writes bypass browser caches and retain JSON fields
+ok 47 - personal topic reads and writes bypass browser caches and retain JSON fields
+  ---
+  duration_ms: 0.820459
+  type: 'test'
+  ...
+# Subtest: public aggregates permit HTTP caching and private failures retain status for session expiry
+ok 48 - public aggregates permit HTTP caching and private failures retain status for session expiry
+  ---
+  duration_ms: 0.340875
+  type: 'test'
+  ...
+# Subtest: country snapshots never mix and concurrent identical requests share one fetch
+ok 49 - country snapshots never mix and concurrent identical requests share one fetch
+  ---
+  duration_ms: 3.322375
+  type: 'test'
+  ...
+# Subtest: an unavailable scope cannot display another country's cached result
+ok 50 - an unavailable scope cannot display another country's cached result
+  ---
+  duration_ms: 1.056292
+  type: 'test'
+  ...
+# Subtest: a response with the wrong scope is rejected and blocked storage still permits requests
+ok 51 - a response with the wrong scope is rejected and blocked storage still permits requests
+  ---
+  duration_ms: 0.643
+  type: 'test'
+  ...
+1..51
+# tests 72
+# suites 0
+# pass 72
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 936.345541
