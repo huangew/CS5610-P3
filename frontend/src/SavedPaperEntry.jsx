@@ -5,7 +5,8 @@ import SavedPaperEditor from "./SavedPaperEditor.jsx";
 import SavedNotePreview from "./SavedNotePreview.jsx";
 import "./SavedPaperEntry.css";
 
-const dates = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+const savedDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+const publicationDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
 export default function SavedPaperEntry({ item, onOpen, onChange, onRemove, onReload, onEdit }) {
   const paper = item.paper;
@@ -35,9 +36,9 @@ export default function SavedPaperEntry({ item, onOpen, onChange, onRemove, onRe
         </p>
       )}
       <p className="saved-paper-meta">
-        Saved {dates.format(new Date(item.createdAt))}
+        Saved {savedDate.format(new Date(item.createdAt))}
         {paper?.publicationDate && (
-          <> · Published {dates.format(new Date(paper.publicationDate))}</>
+          <> · Published {publicationDate.format(new Date(paper.publicationDate))}</>
         )}
         {paper && <> · {new Intl.NumberFormat("en").format(paper.citedByCount ?? 0)} citations</>}
       </p>
